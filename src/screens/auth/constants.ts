@@ -2,12 +2,14 @@ export const oauthProviders = [
   {
     label: "Lanjutkan dengan Google",
     mark: "G",
+    provider: "google",
   },
   {
     label: "Lanjutkan dengan Apple",
     mark: "A",
+    provider: "apple",
   },
-];
+] as const;
 
 export const authHighlights = [
   "Tulisan pribadi tetap terasa seperti ruang yang tenang.",
