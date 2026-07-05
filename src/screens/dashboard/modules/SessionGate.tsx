@@ -24,7 +24,17 @@ export function SessionGate({ children }: SessionGateProps) {
     }
   }, [hasToken, router, sessionCheckQuery.error?.statusCode]);
 
-  if (!hasToken || sessionCheckQuery.isPending) {
+  if (!hasToken || sessionCheckQuery.error?.statusCode === 401) {
+    return (
+      <main className="flex min-h-screen items-center justify-center bg-warm-bg px-5 text-warm-ink">
+        <p className="text-sm font-semibold text-warm-ink/60">
+          Mengarahkan ke login...
+        </p>
+      </main>
+    );
+  }
+
+  if (sessionCheckQuery.isPending) {
     return (
       <main className="flex min-h-screen items-center justify-center bg-warm-bg px-5 text-warm-ink">
         <p className="text-sm font-semibold text-warm-ink/60">

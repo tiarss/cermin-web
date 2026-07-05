@@ -1,7 +1,7 @@
 import axios, { AxiosError, type InternalAxiosRequestConfig } from "axios";
 import { normalizeApiError } from "./error";
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_PATH ?? "/api/v1";
 const AUTH_TOKEN_COOKIE_KEY = "auth_token";
 const AUTH_TOKEN_STORAGE_KEY = "cermin.accessToken";
 
@@ -67,6 +67,7 @@ function clearAuthCookie() {
 
 export const apiClient = axios.create({
   baseURL: API_BASE_URL,
+  timeout: 15000,
   withCredentials: true,
   headers: {
     Accept: "application/json",
