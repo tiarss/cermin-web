@@ -269,6 +269,32 @@
         }
       }
     },
+    "/api/v1/users/me": {
+      "delete": {
+        "summary": "Delete current user account",
+        "description": "Permanently deletes the authenticated user's account and related journal data.",
+        "tags": ["Users"],
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Account deleted"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
     "/api/v1/users/me/profile": {
       "patch": {
         "summary": "Update current user profile",

@@ -1,4 +1,5 @@
 export {
+  deleteCurrentUserAccount,
   login,
   logout,
   register,

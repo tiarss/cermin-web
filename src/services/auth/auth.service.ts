@@ -36,6 +36,11 @@ export async function updateCurrentUserProfile(payload: UpdateProfileRequest) {
   return response.data;
 }
 
+export async function deleteCurrentUserAccount() {
+  await apiClient.delete(API_ENDPOINT.users.me);
+  clearApiAccessToken();
+}
+
 export function startOAuth(provider: AuthProvider) {
   window.location.assign(getOAuthStartUrl(provider));
 }

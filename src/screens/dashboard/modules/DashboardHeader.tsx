@@ -3,7 +3,9 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { logout } from "@/services/auth";
+import { toast } from "sonner";
+import { PopConfirm } from "@/components/ui/PopConfirm";
+import { deleteCurrentUserAccount, logout } from "@/services/auth";
 
 type DashboardHeaderProps = {
   activeItem?: "journals" | "write";
@@ -17,9 +19,11 @@ export function DashboardHeader({
   const router = useRouter();
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
+  const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
+  const [isDeletingAccount, setIsDeletingAccount] = useState(false);
 
   async function handleLogout() {
-    if (isLoggingOut) {
+    if (isLoggingOut || isDeletingAccount) {
       return;
     }
 
@@ -29,6 +33,30 @@ export function DashboardHeader({
       await logout();
     } finally {
       router.replace("/login");
+    }
+  }
+
+  async function handleDeleteAccount() {
+    if (isDeletingAccount || isLoggingOut) {
+      return;
+    }
+
+    setIsDeletingAccount(true);
+
+    try {
+      await deleteCurrentUserAccount();
+      router.replace("/login");
+    } catch (error) {
+      const message =
+        error instanceof Error
+          ? error.message
+          : "Gagal menghapus akun. Silakan coba lagi.";
+
+      toast.error("Akun belum terhapus", {
+        description: message,
+      });
+      setIsDeletingAccount(false);
+      setIsDeleteConfirmOpen(false);
     }
   }
 
@@ -116,10 +144,29 @@ export function DashboardHeader({
               >
                 Profile
               </button>
+              <PopConfirm
+                title="Hapus akun?"
+                description="Akun dan data jurnal kamu akan dihapus permanen."
+                confirmLabel={isDeletingAccount ? "Menghapus..." : "Hapus"}
+                cancelLabel="Batal"
+                disabled={isDeletingAccount || isLoggingOut}
+                open={isDeleteConfirmOpen}
+                onOpenChange={setIsDeleteConfirmOpen}
+                onConfirm={handleDeleteAccount}
+              >
+                <button
+                  type="button"
+                  role="menuitem"
+                  disabled={isDeletingAccount || isLoggingOut}
+                  className="flex min-h-11 w-full items-center rounded-xl px-4 text-left text-sm font-semibold text-red-600 transition-colors hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  {isDeletingAccount ? "Menghapus akun..." : "Delete account"}
+                </button>
+              </PopConfirm>
               <button
                 type="button"
                 role="menuitem"
-                disabled={isLoggingOut}
+                disabled={isLoggingOut || isDeletingAccount}
                 onClick={handleLogout}
                 className="flex min-h-11 w-full items-center rounded-xl px-4 text-left text-sm font-semibold text-red-600 transition-colors hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60"
               >
