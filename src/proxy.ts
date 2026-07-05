@@ -2,7 +2,6 @@ import { NextResponse, type NextRequest } from "next/server";
 
 const AUTH_COOKIE_KEY = "auth_token";
 const AUTH_ROUTES = ["/login", "/register"];
-const PROTECTED_ROUTES = ["/dashboard"];
 
 function isRoute(pathname: string, routes: string[]) {
   return routes.some(
@@ -18,13 +17,9 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(new URL("/dashboard", request.url));
   }
 
-  if (!hasSession && isRoute(pathname, PROTECTED_ROUTES)) {
-    return NextResponse.redirect(new URL("/login", request.url));
-  }
-
   return NextResponse.next();
 }
 
 export const config = {
-  matcher: ["/login", "/register", "/dashboard/:path*"],
+  matcher: ["/login", "/register"],
 };

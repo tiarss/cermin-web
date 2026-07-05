@@ -11,6 +11,7 @@ export const dashboardModes = [
       "Aku hanya ingin mengeluarkan ini. Lepaskan sepenuhnya. Tidak ada yang disimpan.",
     icon: "≋",
     id: "release",
+    isLocked: true,
     label: "Lepaskan",
   },
 ] as const;

@@ -1,7 +1,6 @@
 export {
   apiClient,
   clearApiAccessToken,
-  hasApiAccessToken,
   setApiAccessToken,
 } from "./client";
 export { API_ENDPOINT, buildEndpoint } from "./endpoint";

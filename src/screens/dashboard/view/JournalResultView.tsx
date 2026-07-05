@@ -222,6 +222,19 @@ function ResultContent({ journal }: { journal: JournalEntry }) {
         </p>
       </div>
 
+      <section className="open-letter-reveal mt-20 md:mt-24">
+        <div className="journal-lined-paper py-8 pl-16 pr-7 md:px-14 md:py-12">
+          <div className="relative z-10">
+            <p className="text-xs font-bold uppercase tracking-[0.32em] text-warm-ink/35">
+              Tulisanmu
+            </p>
+            <p className="mt-8 whitespace-pre-wrap font-serif text-2xl font-semibold italic leading-[1.72] text-warm-ink/75 md:text-3xl">
+              {journal.content || "Belum ada tulisan yang tersimpan."}
+            </p>
+          </div>
+        </div>
+      </section>
+
       <section className="open-letter-reveal mt-24 rounded-[2rem] border border-warm-border bg-warm-paper/65 p-8 shadow-[0_26px_80px_rgba(58,58,46,0.12)] md:rounded-[3rem] md:p-14">
         <div className="flex gap-6">
           <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-warm-border/70 font-serif text-2xl italic text-warm-accent">
@@ -229,7 +242,7 @@ function ResultContent({ journal }: { journal: JournalEntry }) {
           </span>
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.32em] text-warm-ink/35">
-              Validasi
+              Pantulan untukmu
             </p>
             <p className="mt-7 font-serif text-3xl font-semibold italic leading-[1.55] text-warm-ink md:text-4xl">
               “{reflection?.validation ?? "Cermin sudah menyimpan ceritamu."}”
@@ -246,7 +259,7 @@ function ResultContent({ journal }: { journal: JournalEntry }) {
             </span>
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.32em] text-warm-ink/35">
-                Intisari pikiran
+                Benang merah pikiranmu
               </p>
               {summaries.length ? (
                 <ul className="mt-7 space-y-6 text-base font-semibold leading-7 text-warm-ink/70">
@@ -267,7 +280,7 @@ function ResultContent({ journal }: { journal: JournalEntry }) {
 
         <section className="min-h-96 rounded-[2rem] border border-warm-border bg-warm-paper/55 p-8 text-center shadow-[0_18px_55px_rgba(58,58,46,0.08)] md:rounded-[3rem] md:p-12">
           <p className="text-xs font-bold uppercase tracking-[0.32em] text-warm-ink/35">
-            Lanskap emosimu
+            Rasa yang hadir
           </p>
           <EmotionFlower emotions={emotions} />
         </section>
@@ -280,7 +293,7 @@ function ResultContent({ journal }: { journal: JournalEntry }) {
           </span>
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.32em] text-warm-bg/55">
-              Pertanyaan pertumbuhan
+              Pertanyaan untuk bercermin
             </p>
             <p className="mt-6 font-serif text-3xl font-semibold italic leading-[1.4] text-warm-bg md:text-4xl">
               “

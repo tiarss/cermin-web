@@ -1,32 +1,9 @@
-import axios, { AxiosError, type InternalAxiosRequestConfig } from "axios";
+import axios, { AxiosError } from "axios";
 import { normalizeApiError } from "./error";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_PATH ?? "/api/v1";
 const AUTH_TOKEN_COOKIE_KEY = "auth_token";
 const AUTH_TOKEN_STORAGE_KEY = "cermin.accessToken";
-
-function getCookieValue(key: string) {
-  if (typeof document === "undefined") {
-    return null;
-  }
-
-  const cookie = document.cookie
-    .split("; ")
-    .find((item) => item.startsWith(`${key}=`));
-
-  return cookie ? decodeURIComponent(cookie.split("=").slice(1).join("=")) : null;
-}
-
-function getAccessToken() {
-  if (typeof window === "undefined") {
-    return null;
-  }
-
-  return (
-    getCookieValue(AUTH_TOKEN_COOKIE_KEY) ??
-    window.localStorage.getItem(AUTH_TOKEN_STORAGE_KEY)
-  );
-}
 
 function normalizeAccessToken(token: string) {
   return token.trim().replace(/^Bearer\s+/i, "");
@@ -75,16 +52,6 @@ export const apiClient = axios.create({
   },
 });
 
-apiClient.interceptors.request.use((config: InternalAxiosRequestConfig) => {
-  const token = getAccessToken();
-
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
-  }
-
-  return config;
-});
-
 apiClient.interceptors.response.use(
   (response) => response,
   (error: AxiosError) => {
@@ -114,8 +81,4 @@ export function clearApiAccessToken() {
 
   window.localStorage.removeItem(AUTH_TOKEN_STORAGE_KEY);
   clearAuthCookie();
-}
-
-export function hasApiAccessToken() {
-  return Boolean(getAccessToken());
 }

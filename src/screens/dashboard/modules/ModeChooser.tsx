@@ -1,5 +1,6 @@
 "use client";
 
+import { Lock } from "lucide-react";
 import { dashboardModes, type DashboardMode } from "../constants";
 
 type ModeChooserProps = {
@@ -14,24 +15,43 @@ export function ModeChooser({ onSelectMode }: ModeChooserProps) {
       </h1>
 
       <div className="mt-10 grid gap-5 md:grid-cols-2">
-        {dashboardModes.map((mode) => (
-          <button
-            key={mode.id}
-            type="button"
-            onClick={() => onSelectMode(mode.id)}
-            className="group min-h-64 rounded-[1.75rem] border border-warm-border bg-warm-paper/70 p-7 text-center shadow-[0_14px_45px_rgba(58,58,46,0.07)] transition-all hover:-translate-y-1 hover:border-warm-accent/35 hover:bg-warm-paper hover:shadow-[0_22px_60px_rgba(58,58,46,0.12)]"
-          >
-            <span className="mx-auto flex size-16 items-center justify-center rounded-full bg-warm-border/60 text-3xl text-warm-accent transition-colors group-hover:bg-warm-accent group-hover:text-warm-bg">
-              {mode.icon}
-            </span>
-            <span className="mt-6 block font-serif text-2xl font-semibold italic text-warm-ink">
-              {mode.label}
-            </span>
-            <span className="mx-auto mt-4 block max-w-[17rem] text-sm leading-7 text-warm-ink/60">
-              {mode.description}
-            </span>
-          </button>
-        ))}
+        {dashboardModes.map((mode) => {
+          const isLocked = "isLocked" in mode && mode.isLocked;
+
+          return (
+            <button
+              key={mode.id}
+              type="button"
+              disabled={isLocked}
+              onClick={() => onSelectMode(mode.id)}
+              className={`group relative min-h-64 rounded-[1.75rem] border border-warm-border bg-warm-paper/70 p-7 text-center shadow-[0_14px_45px_rgba(58,58,46,0.07)] transition-all ${
+                isLocked
+                  ? "cursor-not-allowed opacity-60"
+                  : "hover:-translate-y-1 hover:border-warm-accent/35 hover:bg-warm-paper hover:shadow-[0_22px_60px_rgba(58,58,46,0.12)]"
+              }`}
+            >
+              {isLocked ? (
+                <span className="absolute right-5 top-5 inline-flex items-center gap-1.5 rounded-full border border-warm-border bg-warm-bg/80 px-3 py-1.5 text-[0.65rem] font-bold uppercase tracking-[0.16em] text-warm-ink/50">
+                  <Lock className="size-3" aria-hidden="true" />
+                  Segera hadir
+                </span>
+              ) : null}
+              <span
+                className={`mx-auto flex size-16 items-center justify-center rounded-full bg-warm-border/60 text-3xl text-warm-accent transition-colors ${
+                  isLocked ? "" : "group-hover:bg-warm-accent group-hover:text-warm-bg"
+                }`}
+              >
+                {mode.icon}
+              </span>
+              <span className="mt-6 block font-serif text-2xl font-semibold italic text-warm-ink">
+                {mode.label}
+              </span>
+              <span className="mx-auto mt-4 block max-w-[17rem] text-sm leading-7 text-warm-ink/60">
+                {mode.description}
+              </span>
+            </button>
+          );
+        })}
       </div>
     </section>
   );
