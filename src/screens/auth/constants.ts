@@ -1,12 +1,14 @@
 export const oauthProviders = [
   {
+    iconAlt: "Google logo",
+    iconSrc: "/assets/auth/google-logo.png",
     label: "Lanjutkan dengan Google",
-    mark: "G",
     provider: "google",
   },
   {
+    iconAlt: "Apple logo",
+    iconSrc: "/assets/auth/apple-logo.webp",
     label: "Lanjutkan dengan Apple",
-    mark: "A",
     provider: "apple",
   },
 ] as const;

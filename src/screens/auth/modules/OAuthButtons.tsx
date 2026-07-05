@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { useStartOAuthMutation } from "@/services/auth";
 import { oauthProviders } from "../constants";
@@ -16,8 +17,14 @@ export function OAuthButtons() {
           onClick={() => startOAuthMutation.mutate(provider.provider)}
           variant="oauth"
         >
-          <span className="flex size-8 items-center justify-center rounded-full border border-warm-border bg-warm-paper font-serif text-lg font-semibold italic text-warm-ink">
-            {provider.mark}
+          <span className="flex size-8 shrink-0 items-center justify-center">
+            <Image
+              alt={provider.iconAlt}
+              className="h-6 w-6 object-contain"
+              height={24}
+              src={provider.iconSrc}
+              width={24}
+            />
           </span>
           <span>{provider.label}</span>
         </Button>
