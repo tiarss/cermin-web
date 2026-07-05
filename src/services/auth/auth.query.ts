@@ -16,6 +16,10 @@ function persistAuthToken(response: AuthResponse) {
 
 export function useRegisterMutation() {
   return useMutation<AuthResponse, ApiError, RegisterRequest>({
+    meta: {
+      loadingMessage: "Membuat akun...",
+      successMessage: "Akun berhasil dibuat. Selamat datang di Cermin.",
+    },
     mutationFn: register,
     onSuccess: persistAuthToken,
   });
@@ -23,6 +27,10 @@ export function useRegisterMutation() {
 
 export function useLoginMutation() {
   return useMutation<AuthResponse, ApiError, LoginRequest>({
+    meta: {
+      loadingMessage: "Memproses login...",
+      successMessage: "Berhasil masuk. Membuka ruang jurnalmu.",
+    },
     mutationFn: login,
     onSuccess: persistAuthToken,
   });
@@ -30,6 +38,10 @@ export function useLoginMutation() {
 
 export function useStartOAuthMutation() {
   return useMutation<void, ApiError, AuthProvider>({
+    meta: {
+      loadingMessage: "Menghubungkan login...",
+      successMessage: "Menghubungkan ke penyedia login.",
+    },
     mutationFn: async (provider) => startOAuth(provider),
   });
 }

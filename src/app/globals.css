@@ -7,9 +7,6 @@
   --font-serif: var(--font-family-cormorant-garamond);
   --font-display: var(--font-family-cormorant-garamond);
   --font-cormorant: var(--font-family-cormorant-garamond);
-  --font-lora: var(--font-family-lora);
-  --font-hand: var(--font-family-caveat);
-  --font-caveat: var(--font-family-caveat);
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
@@ -76,6 +73,185 @@
     background-size: 100% 2.8rem;
   }
 
+  .ink-button {
+    @apply inline-flex min-h-12 items-center justify-center rounded-full bg-warm-ink px-7 py-3 font-semibold text-warm-bg transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-warm-accent hover:shadow-[0_16px_34px_rgba(58,58,46,0.18)] focus:outline-none focus:ring-2 focus:ring-warm-accent focus:ring-offset-2 focus:ring-offset-warm-bg;
+  }
+
+  .paper-button {
+    @apply inline-flex min-h-12 items-center justify-center rounded-full border border-warm-border bg-warm-bg/75 px-7 py-3 font-semibold text-warm-ink transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-warm-accent/40 hover:bg-warm-paper focus:outline-none focus:ring-2 focus:ring-warm-accent focus:ring-offset-2 focus:ring-offset-warm-bg;
+  }
+
+  .letter-envelope {
+    --letter-tilt: 0deg;
+    @apply relative block min-h-56 w-full overflow-visible border border-warm-border bg-warm-paper p-0 text-left shadow-[0_20px_48px_rgba(58,58,46,0.14)] outline-none transition-transform duration-300 ease-out;
+    aspect-ratio: 1.52 / 1;
+    transform: rotate(var(--letter-tilt)) translateZ(0);
+    transform-style: preserve-3d;
+  }
+
+  .letter-envelope::before,
+  .letter-envelope::after {
+    content: "";
+    @apply pointer-events-none absolute z-30;
+  }
+
+  .letter-envelope::before {
+    @apply -right-1 -top-1 size-12 bg-warm-bg shadow-[-8px_8px_16px_rgba(58,58,46,0.08)];
+    clip-path: polygon(0 0, 100% 0, 100% 100%);
+  }
+
+  .letter-envelope::after {
+    @apply inset-0 border border-white/70;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.48), transparent 26%);
+  }
+
+  .letter-envelope__back,
+  .letter-envelope__side,
+  .letter-envelope__bottom,
+  .letter-envelope__flap,
+  .letter-envelope__paper {
+    @apply pointer-events-none absolute;
+  }
+
+  .letter-envelope__back {
+    @apply inset-0 z-0 bg-warm-paper;
+    background:
+      linear-gradient(145deg, transparent calc(50% - 1px), rgba(58, 58, 46, 0.14) 50%, transparent calc(50% + 1px)),
+      linear-gradient(35deg, transparent calc(50% - 1px), rgba(58, 58, 46, 0.12) 50%, transparent calc(50% + 1px)),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.62), rgba(245, 245, 240, 0.9));
+  }
+
+  .letter-envelope__side {
+    @apply bottom-0 top-16 z-10 w-[52%] bg-[#f1f1ea]/95;
+  }
+
+  .letter-envelope__side--left {
+    @apply left-0 border-r border-warm-border/70;
+    clip-path: polygon(0 0, 100% 52%, 0 100%);
+  }
+
+  .letter-envelope__side--right {
+    @apply right-0 border-l border-warm-border/70;
+    clip-path: polygon(100% 0, 0 52%, 100% 100%);
+  }
+
+  .letter-envelope__bottom {
+    @apply inset-x-0 bottom-0 z-20 h-[52%] border-t border-warm-border/80 bg-[#f7f6f0];
+    clip-path: polygon(0 100%, 50% 0, 100% 100%);
+  }
+
+  .letter-envelope__flap {
+    @apply inset-x-0 top-0 z-40 h-[52%] bg-[#ededdf] shadow-[0_10px_24px_rgba(58,58,46,0.1)] transition-transform duration-300 ease-out;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top center;
+  }
+
+  .letter-envelope__paper {
+    @apply inset-x-8 bottom-9 top-7 z-5 border border-warm-border/80 bg-warm-bg/90 opacity-0 shadow-[0_12px_30px_rgba(58,58,46,0.12)] transition-all duration-300 ease-out;
+    background-image: linear-gradient(rgba(226, 226, 218, 0.55) 1px, transparent 1px);
+    background-size: 100% 1.65rem;
+    transform: translateY(18px) scale(0.96);
+  }
+
+  .letter-envelope__content {
+    @apply relative z-30 flex h-full flex-col justify-between p-8;
+  }
+
+  .letter-envelope__seal {
+    @apply size-10 transition-transform duration-300 ease-out;
+  }
+
+  .letter-envelope:hover,
+  .letter-envelope:focus-visible {
+    transform: rotate(0deg) translateY(-8px) scale(1.015);
+  }
+
+  .letter-envelope:hover .letter-envelope__flap,
+  .letter-envelope:focus-visible .letter-envelope__flap {
+    transform: perspective(560px) rotateX(62deg) translateY(-2px);
+  }
+
+  .letter-envelope:hover .letter-envelope__paper,
+  .letter-envelope:focus-visible .letter-envelope__paper {
+    opacity: 1;
+    transform: translateY(-12px) scale(1);
+  }
+
+  .letter-envelope:hover .letter-envelope__seal,
+  .letter-envelope:focus-visible .letter-envelope__seal {
+    transform: translateY(-2px) scale(0.94) rotate(-8deg);
+  }
+
+  .letter-envelope[data-opening="true"] {
+    pointer-events: none;
+    animation: letter-open-out 430ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .letter-envelope[data-opening="true"] .letter-envelope__flap {
+    transform: perspective(560px) rotateX(76deg) translateY(-8px);
+  }
+
+  .letter-envelope[data-opening="true"] .letter-envelope__paper {
+    opacity: 1;
+    transform: translateY(-34px) scale(1.04);
+  }
+
+  .open-letter-reveal {
+    animation: open-letter-reveal 620ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+    transform-origin: top center;
+  }
+
+  .emotion-flower {
+    @apply relative size-56;
+  }
+
+  .emotion-flower__petals {
+    @apply absolute inset-0;
+    animation: flower-turn 20s linear infinite;
+    transform-origin: center;
+  }
+
+  .emotion-flower__petal {
+    --petal-angle: 0deg;
+    --petal-color: #f8c85f;
+    --petal-soft: rgba(248, 200, 95, 0.2);
+    --petal-length: 96px;
+    --petal-width: 42px;
+    --petal-delay: 0s;
+    @apply absolute left-1/2 top-1/2 rounded-full transition-transform duration-300 ease-out;
+    background:
+      radial-gradient(ellipse at 36% 20%, rgba(255, 255, 255, 0.46), transparent 28%),
+      linear-gradient(180deg, color-mix(in srgb, var(--petal-color) 82%, white), var(--petal-color));
+    border-radius: 999px 999px 62% 62%;
+    box-shadow:
+      0 16px 30px var(--petal-soft),
+      inset -8px -12px 20px rgba(58, 58, 46, 0.08);
+    height: var(--petal-length);
+    opacity: 0.82;
+    transform: translate(-50%, -50%) rotate(var(--petal-angle)) translateY(-54px);
+    transform-origin: 50% 50%;
+    width: var(--petal-width);
+    z-index: 2;
+    animation: flower-petal-breathe 4.8s ease-in-out infinite;
+    animation-delay: var(--petal-delay);
+  }
+
+  .emotion-flower__petal:hover {
+    opacity: 0.92;
+    transform: translate(-50%, -50%) rotate(var(--petal-angle)) translateY(-58px) scale(1.04);
+  }
+
+  .emotion-flower__center {
+    @apply absolute left-1/2 top-1/2 z-10 size-16 -translate-x-1/2 -translate-y-1/2 rounded-full shadow-[inset_-8px_-8px_16px_rgba(58,58,46,0.1),0_10px_22px_rgba(58,58,46,0.12)];
+    background:
+      radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.38), transparent 32%),
+      var(--bubble-color);
+  }
+
+  .emotion-flower__empty {
+    @apply absolute left-1/2 top-1/2 size-24 -translate-x-1/2 -translate-y-1/2 rounded-full border border-warm-border bg-warm-bg/70;
+  }
+
   .scrollbar-hide::-webkit-scrollbar {
     display: none;
   }
@@ -95,6 +271,25 @@
   .scroll-reveal {
     opacity: 1;
   }
+
+  .scroll-reveal-stagger > * {
+    opacity: 1;
+  }
+
+  .float-gentle {
+    animation: float-gentle 8s ease-in-out infinite;
+  }
+
+  .float-gentle-delay {
+    animation-delay: -3.5s;
+  }
+
+  .journal-underline {
+    background-image: linear-gradient(120deg, rgba(250, 199, 117, 0.38), rgba(15, 110, 86, 0.18));
+    background-position: 0 82%;
+    background-repeat: no-repeat;
+    background-size: 100% 0.28em;
+  }
 }
 
 @supports (animation-timeline: view()) {
@@ -104,6 +299,31 @@
       animation-range: entry 8% cover 32%;
       animation-timeline: view();
       opacity: 0;
+    }
+
+    .scroll-reveal-stagger > * {
+      animation: reveal-up both;
+      animation-range: entry 10% cover 34%;
+      animation-timeline: view();
+      opacity: 0;
+    }
+
+    .scroll-reveal-stagger > *:nth-child(2) {
+      animation-range: entry 14% cover 38%;
+    }
+
+    .scroll-reveal-stagger > *:nth-child(3) {
+      animation-range: entry 18% cover 42%;
+    }
+
+    .scroll-reveal-stagger > *:nth-child(4) {
+      animation-range: entry 22% cover 46%;
+    }
+
+    .scroll-drift {
+      animation: drift-up both linear;
+      animation-range: entry 0% cover 80%;
+      animation-timeline: view();
     }
   }
 }
@@ -121,12 +341,78 @@
 @keyframes reveal-up {
   from {
     opacity: 0;
-    transform: translateY(28px) scale(0.985);
+    transform: translateY(34px) scale(0.985);
   }
 
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes drift-up {
+  from {
+    transform: translateY(28px);
+  }
+
+  to {
+    transform: translateY(-18px);
+  }
+}
+
+@keyframes float-gentle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(var(--float-rotate, 0deg));
+  }
+
+  50% {
+    transform: translate3d(0, -12px, 0) rotate(var(--float-rotate, 0deg));
+  }
+}
+
+@keyframes letter-open-out {
+  0% {
+    opacity: 1;
+    transform: rotate(0deg) translateY(-8px) scale(1.015);
+  }
+
+  100% {
+    opacity: 0;
+    transform: rotate(0deg) translateY(-28px) scale(1.08);
+  }
+}
+
+@keyframes open-letter-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(34px) scaleY(0.82);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+@keyframes flower-turn {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes flower-petal-breathe {
+  0%,
+  100% {
+    opacity: 0.78;
+  }
+
+  50% {
+    opacity: 0.94;
   }
 }
 

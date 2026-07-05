@@ -20,6 +20,9 @@ async function checkSession() {
 export function useSessionCheckQuery(enabled = true) {
   return useQuery<SessionCheckResponse, ApiError>({
     enabled,
+    meta: {
+      toast: false,
+    },
     queryFn: checkSession,
     queryKey: ["auth", "session"],
     retry: false,

@@ -49,7 +49,7 @@ export function LandingHeader({
 
         <Link
           href={ctaHref}
-          className="shrink-0 rounded-full bg-warm-ink px-4 py-3 text-sm font-semibold text-warm-bg transition-transform hover:-translate-y-0.5 hover:bg-warm-accent focus:outline-none focus:ring-2 focus:ring-warm-accent focus:ring-offset-2 focus:ring-offset-warm-bg sm:px-5"
+          className="shrink-0 rounded-full bg-warm-ink px-4 py-3 text-sm font-semibold text-warm-bg transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-warm-accent hover:shadow-[0_12px_28px_rgba(58,58,46,0.16)] focus:outline-none focus:ring-2 focus:ring-warm-accent focus:ring-offset-2 focus:ring-offset-warm-bg sm:px-5"
         >
           {ctaLabel}
         </Link>

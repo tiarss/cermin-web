@@ -1,5 +1,18 @@
 import { DashboardView } from "@/screens/dashboard";
+import type { DashboardMode } from "@/screens/dashboard/constants";
 
-export default function Page() {
-  return <DashboardView />;
+type DashboardPageProps = {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
+
+function getSearchParam(value: string | string[] | undefined) {
+  return Array.isArray(value) ? value[0] : value;
+}
+
+export default async function Page({ searchParams }: DashboardPageProps) {
+  const params = await searchParams;
+  const mode = getSearchParam(params.mode);
+  const initialMode: DashboardMode | null = mode === "mirror" ? "mirror" : null;
+
+  return <DashboardView initialMode={initialMode} />;
 }

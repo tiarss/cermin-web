@@ -1,10 +1,5 @@
 import type { Metadata } from "next";
-import {
-  Caveat,
-  Cormorant_Garamond,
-  Inter,
-  Lora,
-} from "next/font/google";
+import { Cormorant_Garamond, Inter } from "next/font/google";
 import { QueryProvider } from "@/services/query";
 import "./globals.css";
 
@@ -21,23 +16,10 @@ const cormorantGaramond = Cormorant_Garamond({
   subsets: ["latin"],
 });
 
-const lora = Lora({
-  variable: "--font-family-lora",
-  weight: ["400", "600"],
-  style: ["normal", "italic"],
-  subsets: ["latin"],
-});
-
-const caveat = Caveat({
-  variable: "--font-family-caveat",
-  weight: "variable",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
-  title: "Cermin - Jurnal reflektif pribadi",
+  title: "Cermin - Ruang refleksi pribadi",
   description:
-    "Cermin adalah ruang menulis yang membantu kamu mengenali emosi, melihat pola diri, dan pulang ke hal yang terasa penting.",
+    "Cermin adalah ruang refleksi pribadi untuk melihat isi hati dan pikiran dengan lebih jujur, utuh, dan lembut.",
 };
 
 export default function RootLayout({
@@ -49,7 +31,7 @@ export default function RootLayout({
     <html
       lang="id"
       data-scroll-behavior="smooth"
-      className={`${inter.variable} ${cormorantGaramond.variable} ${lora.variable} ${caveat.variable} h-full antialiased`}
+      className={`${inter.variable} ${cormorantGaramond.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <QueryProvider>{children}</QueryProvider>

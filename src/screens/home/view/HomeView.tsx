@@ -15,7 +15,7 @@ export function HomeView() {
     >
       <LandingHeader
         ctaHref="/register"
-        ctaLabel="Coba Cermin"
+        ctaLabel="Mulai bercermin"
         navItems={landingNavItems}
       />
       <HeroSection />

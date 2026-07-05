@@ -5,30 +5,30 @@ export const landingNavItems = [
 ];
 
 export const heroStats = [
-  { value: "3", label: "Mode menulis" },
-  { value: "7", label: "Hari pola" },
-  { value: "1", label: "Ruang aman" },
+  { value: "3", label: "Cara melihat" },
+  { value: "7", label: "Hari jejak" },
+  { value: "1", label: "Ruang jujur" },
 ];
 
 export const reflectionEmotions = ["Lelah", "Butuh jeda", "Ingin dipahami"];
 
 export const featureCards = [
   {
-    title: "Menulis tanpa dihakimi",
-    body: "Ruang yang tenang untuk menuangkan isi kepala, dari hal kecil yang mengganggu sampai perasaan yang sulit diberi nama.",
+    title: "Melihat tanpa menghakimi",
+    body: "Ruang tenang untuk menuliskan apa yang sedang terjadi di dalam diri tanpa tekanan untuk langsung benar, rapi, atau kuat.",
   },
   {
-    title: "Pantulan yang lembut",
-    body: "Setiap tulisan dibalas dengan validasi, ringkasan emosi, dan pertanyaan kecil yang membantu kamu melihat pola diri.",
+    title: "Memahami cerita di balik rasa",
+    body: "Setiap tulisan dipantulkan kembali sebagai emosi, pola, dan pertanyaan lembut agar kamu bisa mengenali ceritamu sendiri.",
   },
   {
-    title: "Jejak minggu ke minggu",
-    body: "Cermin menyusun arsip perasaan, lanskap emosi, dan cerita mingguan agar pertumbuhanmu tidak hilang begitu saja.",
+    title: "Menyimpan jejak pertumbuhan",
+    body: "Dari hari ke hari, Cermin membantu melihat perubahan kecil yang sering luput saat hidup terasa terlalu cepat.",
   },
 ];
 
 export const howItWorksSteps = [
-  "Tulis apa adanya selama beberapa menit.",
-  "Terima refleksi yang merangkum perasaan utama.",
-  "Simpan dan baca kembali saat kamu butuh memahami pola diri.",
+  "Ceritakan isi hati dan pikiranmu tanpa perlu menyusunnya dengan sempurna.",
+  "Terima pantulan yang merangkum emosi, pola, dan makna yang mungkin belum terlihat.",
+  "Simpan refleksi sebagai jejak untuk memahami pertumbuhanmu dari waktu ke waktu.",
 ];

@@ -1,96 +1,123 @@
 "use client";
 
+import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { clearApiAccessToken } from "@/services/api";
-import type { DashboardMode } from "../constants";
 
 type DashboardHeaderProps = {
-  activeMode: DashboardMode | null;
-  onSelectMode: (mode: DashboardMode) => void;
+  activeItem?: "journals" | "write";
+  onWriteJournal?: () => void;
 };
 
 export function DashboardHeader({
-  activeMode,
-  onSelectMode,
+  activeItem,
+  onWriteJournal,
 }: DashboardHeaderProps) {
   const router = useRouter();
+  const [isProfileOpen, setIsProfileOpen] = useState(false);
 
   function handleLogout() {
     clearApiAccessToken();
     router.replace("/login");
   }
 
+  function handleWriteJournal() {
+    if (onWriteJournal) {
+      onWriteJournal();
+      return;
+    }
+
+    router.push("/dashboard?mode=mirror");
+  }
+
   return (
-    <header className="fixed left-1/2 top-5 z-40 w-[calc(100%-2rem)] max-w-3xl -translate-x-1/2">
-      <nav className="flex min-h-20 items-center justify-between rounded-[2rem] border border-warm-border bg-warm-bg/95 px-5 shadow-[0_24px_70px_rgba(58,58,46,0.16)] backdrop-blur-xl md:px-8">
-        <span className="font-serif text-3xl font-semibold italic text-warm-accent">
-          Cermin
-        </span>
+    <header className="fixed left-0 top-0 z-50 w-full px-4 pt-4 sm:px-6 md:px-8 md:pt-6">
+      <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 rounded-full border border-warm-border bg-warm-bg/85 px-3 py-3 shadow-[0_18px_60px_rgba(58,58,46,0.08)] backdrop-blur-xl sm:px-4 md:px-5">
+        <Link
+          href="/dashboard"
+          className="flex items-center gap-3 text-warm-ink transition-colors hover:text-warm-accent"
+          aria-label="Cermin dashboard"
+        >
+          <span className="flex size-10 items-center justify-center rounded-full bg-warm-ink font-serif text-xl font-semibold italic text-warm-bg">
+            C
+          </span>
+          <span className="font-serif text-2xl font-semibold italic leading-none">
+            Cermin
+          </span>
+        </Link>
 
-        <div className="hidden h-8 w-px bg-warm-border md:block" />
-
-        <div className="flex items-center gap-2">
+        <nav
+          className="hidden items-center gap-1 rounded-full border border-warm-border bg-warm-paper/70 p-1 text-sm font-medium text-warm-ink/65 md:flex"
+          aria-label="Navigasi dashboard"
+        >
           <button
             type="button"
-            onClick={() => onSelectMode("mirror")}
-            aria-label="Cerminkan"
-            title="Cerminkan"
-            className={`flex size-12 items-center justify-center rounded-full text-xl transition-all ${
-              activeMode === "mirror"
-                ? "bg-warm-accent text-warm-bg shadow-lg"
-                : "text-warm-ink/45 hover:bg-warm-paper hover:text-warm-ink"
+            onClick={handleWriteJournal}
+            className={`rounded-full px-4 py-2 transition-colors ${
+              activeItem === "write"
+                ? "bg-warm-bg text-warm-ink"
+                : "hover:bg-warm-bg hover:text-warm-ink"
             }`}
           >
-            ✧
+            Tulis Journal
           </button>
           <button
             type="button"
-            aria-label="Jurnal"
-            title="Jurnal"
-            className="hidden size-11 items-center justify-center rounded-full text-xl text-warm-ink/40 transition-colors hover:bg-warm-paper hover:text-warm-ink sm:flex"
+            onClick={() => router.push("/dashboard/journals")}
+            className={`rounded-full px-4 py-2 transition-colors ${
+              activeItem === "journals"
+                ? "bg-warm-bg text-warm-ink"
+                : "hover:bg-warm-bg hover:text-warm-ink"
+            }`}
           >
-            ◫
+            Lihat Journal
           </button>
-          <button
-            type="button"
-            aria-label="Arsip"
-            title="Arsip"
-            className="hidden size-11 items-center justify-center rounded-full text-xl text-warm-ink/40 transition-colors hover:bg-warm-paper hover:text-warm-ink sm:flex"
-          >
-            ⊞
-          </button>
-          <button
-            type="button"
-            aria-label="Kirim"
-            title="Kirim"
-            className="hidden size-11 items-center justify-center rounded-full text-xl text-warm-ink/40 transition-colors hover:bg-warm-paper hover:text-warm-ink sm:flex"
-          >
-            ◇
-          </button>
-        </div>
+        </nav>
 
-        <div className="hidden h-8 w-px bg-warm-border md:block" />
+        <div className="relative">
+          <button
+            type="button"
+            onClick={() => setIsProfileOpen((value) => !value)}
+            aria-expanded={isProfileOpen}
+            aria-haspopup="menu"
+            aria-label="Buka menu profile"
+            className="shrink-0 rounded-full bg-warm-ink px-4 py-3 text-sm font-semibold text-warm-bg transition-transform hover:-translate-y-0.5 hover:bg-warm-accent focus:outline-none focus:ring-2 focus:ring-warm-accent focus:ring-offset-2 focus:ring-offset-warm-bg sm:px-5"
+          >
+            Profile
+          </button>
 
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            aria-label="Mode gelap"
-            title="Mode gelap"
-            className="flex size-11 items-center justify-center rounded-full text-lg text-warm-ink/70 transition-colors hover:bg-warm-paper hover:text-warm-ink"
-          >
-            ◐
-          </button>
-          <button
-            type="button"
-            onClick={handleLogout}
-            aria-label="Keluar"
-            title="Keluar"
-            className="flex size-11 items-center justify-center rounded-full text-xl text-red-500 transition-colors hover:bg-red-50"
-          >
-            ↪
-          </button>
+          {isProfileOpen ? (
+            <div
+              role="menu"
+              className="absolute right-0 top-14 w-52 rounded-2xl border border-warm-border bg-warm-bg p-2 shadow-[0_18px_60px_rgba(58,58,46,0.12)]"
+            >
+              <div className="border-b border-warm-border px-4 py-3">
+                <p className="font-serif text-xl font-semibold italic leading-none text-warm-ink">
+                  Cermin
+                </p>
+                <p className="mt-1 text-xs text-warm-ink/45">Akun personal</p>
+              </div>
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => setIsProfileOpen(false)}
+                className="flex min-h-11 w-full items-center rounded-xl px-4 text-left text-sm font-semibold text-warm-ink/70 transition-colors hover:bg-warm-paper hover:text-warm-ink"
+              >
+                Profile
+              </button>
+              <button
+                type="button"
+                role="menuitem"
+                onClick={handleLogout}
+                className="flex min-h-11 w-full items-center rounded-xl px-4 text-left text-sm font-semibold text-red-600 transition-colors hover:bg-red-50"
+              >
+                Logout
+              </button>
+            </div>
+          ) : null}
         </div>
-      </nav>
+      </div>
     </header>
   );
 }

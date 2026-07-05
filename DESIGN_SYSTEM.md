@@ -35,9 +35,9 @@ Dark mode token tersedia, tetapi halaman publik saat ini dirancang light-first. 
 Font yang dipakai:
 
 - `Inter`: body, nav, form label, CTA.
-- `Cormorant Garamond`: brand, headline besar, quote/reflection copy.
-- `Lora`: long-form writing atau teks jurnal.
-- `Caveat`: hanya untuk aksen handwritten jika benar-benar perlu.
+- `Cormorant Garamond`: brand, headline besar, quote/reflection copy, dan aksen jurnal.
+
+Jaga landing page tetap maksimal dua keluarga font agar terasa elegan dan konsisten.
 
 Skala umum:
 
