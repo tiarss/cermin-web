@@ -16,3 +16,19 @@ export const authHighlights = [
   "Refleksi dirancang untuk membantu memahami emosi, bukan menilai.",
   "Mulai dari satu catatan kecil, lalu lihat polanya dari waktu ke waktu.",
 ];
+
+export const oauthErrorMessages: Record<string, string> = {
+  email_already_used:
+    "Email ini sudah terdaftar dengan metode login lain. Masuk dengan metode sebelumnya atau gunakan email berbeda.",
+  invalid_oauth_state:
+    "Sesi OAuth tidak valid atau sudah kedaluwarsa. Silakan coba masuk lagi.",
+  missing_oauth_code:
+    "Kode OAuth tidak ditemukan. Silakan ulangi proses masuk.",
+  oauth_failed:
+    "Login OAuth gagal. Silakan coba lagi beberapa saat lagi.",
+  oauth_provider_error:
+    "Provider OAuth sedang bermasalah. Silakan coba lagi nanti.",
+};
+
+export const DEFAULT_OAUTH_ERROR_MESSAGE =
+  "Login OAuth gagal. Silakan coba lagi.";

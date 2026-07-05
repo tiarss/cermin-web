@@ -2,14 +2,58 @@ import axios, { AxiosError, type InternalAxiosRequestConfig } from "axios";
 import { normalizeApiError } from "./error";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
+const AUTH_TOKEN_COOKIE_KEY = "auth_token";
 const AUTH_TOKEN_STORAGE_KEY = "cermin.accessToken";
+
+function getCookieValue(key: string) {
+  if (typeof document === "undefined") {
+    return null;
+  }
+
+  const cookie = document.cookie
+    .split("; ")
+    .find((item) => item.startsWith(`${key}=`));
+
+  return cookie ? decodeURIComponent(cookie.split("=").slice(1).join("=")) : null;
+}
 
 function getAccessToken() {
   if (typeof window === "undefined") {
     return null;
   }
 
-  return window.localStorage.getItem(AUTH_TOKEN_STORAGE_KEY);
+  return (
+    getCookieValue(AUTH_TOKEN_COOKIE_KEY) ??
+    window.localStorage.getItem(AUTH_TOKEN_STORAGE_KEY)
+  );
+}
+
+function getJwtExpiresInSeconds(token: string) {
+  try {
+    const payload = JSON.parse(window.atob(token.split(".")[1] ?? ""));
+    const expiresAt = Number(payload.exp);
+
+    if (!expiresAt) {
+      return undefined;
+    }
+
+    return Math.max(expiresAt - Math.floor(Date.now() / 1000), 0);
+  } catch {
+    return undefined;
+  }
+}
+
+function setAuthCookie(token: string) {
+  const maxAge = getJwtExpiresInSeconds(token);
+  const maxAgePart = maxAge === undefined ? "" : `; max-age=${maxAge}`;
+
+  document.cookie = `${AUTH_TOKEN_COOKIE_KEY}=${encodeURIComponent(
+    token,
+  )}; path=/; SameSite=Lax${maxAgePart}`;
+}
+
+function clearAuthCookie() {
+  document.cookie = `${AUTH_TOKEN_COOKIE_KEY}=; path=/; max-age=0; SameSite=Lax`;
 }
 
 export const apiClient = axios.create({
@@ -33,7 +77,20 @@ apiClient.interceptors.request.use((config: InternalAxiosRequestConfig) => {
 
 apiClient.interceptors.response.use(
   (response) => response,
-  (error: AxiosError) => Promise.reject(normalizeApiError(error)),
+  (error: AxiosError) => {
+    if (error.response?.status === 401) {
+      clearApiAccessToken();
+
+      if (
+        typeof window !== "undefined" &&
+        window.location.pathname.startsWith("/dashboard")
+      ) {
+        window.location.assign("/login");
+      }
+    }
+
+    return Promise.reject(normalizeApiError(error));
+  },
 );
 
 export function setApiAccessToken(token: string) {
@@ -42,6 +99,7 @@ export function setApiAccessToken(token: string) {
   }
 
   window.localStorage.setItem(AUTH_TOKEN_STORAGE_KEY, token);
+  setAuthCookie(token);
 }
 
 export function clearApiAccessToken() {
@@ -50,4 +108,5 @@ export function clearApiAccessToken() {
   }
 
   window.localStorage.removeItem(AUTH_TOKEN_STORAGE_KEY);
+  clearAuthCookie();
 }

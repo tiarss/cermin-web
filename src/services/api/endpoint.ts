@@ -7,6 +7,9 @@ export const API_ENDPOINT = {
     apple: "/auth/apple",
     appleCallback: "/auth/apple/callback",
   },
+  journals: {
+    list: "/journals",
+  },
 } as const;
 
 export function buildEndpoint(

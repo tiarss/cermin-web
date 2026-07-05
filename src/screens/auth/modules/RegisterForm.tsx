@@ -1,6 +1,7 @@
 "use client";
 
 import type { FormEvent } from "react";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 import { TextField } from "@/components/ui/TextField";
 import { useRegisterMutation } from "@/services/auth";
@@ -8,6 +9,7 @@ import { AuthDivider } from "./AuthDivider";
 import { OAuthButtons } from "./OAuthButtons";
 
 export function RegisterForm() {
+  const router = useRouter();
   const registerMutation = useRegisterMutation();
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -15,11 +17,18 @@ export function RegisterForm() {
 
     const formData = new FormData(event.currentTarget);
 
-    registerMutation.mutate({
-      name: String(formData.get("name") ?? ""),
-      email: String(formData.get("email") ?? ""),
-      password: String(formData.get("password") ?? ""),
-    });
+    registerMutation.mutate(
+      {
+        name: String(formData.get("name") ?? ""),
+        email: String(formData.get("email") ?? ""),
+        password: String(formData.get("password") ?? ""),
+      },
+      {
+        onSuccess: () => {
+          router.replace("/dashboard");
+        },
+      },
+    );
   }
 
   return (
