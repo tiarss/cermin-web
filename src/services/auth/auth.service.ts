@@ -1,9 +1,11 @@
-import { API_ENDPOINT, apiClient } from "@/services/api";
+import { API_ENDPOINT, apiClient, clearApiAccessToken } from "@/services/api";
 import type {
   AuthProvider,
   AuthResponse,
+  AuthUser,
   LoginRequest,
   RegisterRequest,
+  UpdateProfileRequest,
 } from "./type";
 import { getOAuthStartUrl } from "./oauth";
 
@@ -25,6 +27,26 @@ export async function login(payload: LoginRequest) {
   return response.data;
 }
 
+export async function updateCurrentUserProfile(payload: UpdateProfileRequest) {
+  const response = await apiClient.patch<AuthUser>(
+    API_ENDPOINT.users.profile,
+    payload,
+  );
+
+  return response.data;
+}
+
 export function startOAuth(provider: AuthProvider) {
   window.location.assign(getOAuthStartUrl(provider));
+}
+
+export async function logout() {
+  try {
+    await fetch("/api/auth/logout", {
+      credentials: "same-origin",
+      method: "POST",
+    });
+  } finally {
+    clearApiAccessToken();
+  }
 }

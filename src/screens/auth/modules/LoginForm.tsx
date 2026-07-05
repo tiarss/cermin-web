@@ -1,16 +1,19 @@
 "use client";
 
-import type { FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 import { TextField } from "@/components/ui/TextField";
-import { useLoginMutation } from "@/services/auth";
+import { type AuthResponse, useLoginMutation } from "@/services/auth";
 import { AuthDivider } from "./AuthDivider";
+import { NicknameModal } from "./NicknameModal";
 import { OAuthButtons } from "./OAuthButtons";
 
 export function LoginForm() {
   const router = useRouter();
   const loginMutation = useLoginMutation();
+  const [pendingNicknameSetup, setPendingNicknameSetup] =
+    useState<AuthResponse | null>(null);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -23,7 +26,12 @@ export function LoginForm() {
         password: String(formData.get("password") ?? ""),
       },
       {
-        onSuccess: () => {
+        onSuccess: (response) => {
+          if (!response.user.nickname?.trim()) {
+            setPendingNicknameSetup(response);
+            return;
+          }
+
           router.replace("/dashboard");
         },
       },
@@ -32,6 +40,13 @@ export function LoginForm() {
 
   return (
     <div className="mt-8 space-y-6">
+      {pendingNicknameSetup ? (
+        <NicknameModal
+          defaultValue={pendingNicknameSetup.user.name}
+          onCompleted={() => router.replace("/dashboard")}
+        />
+      ) : null}
+
       <p className="leading-7 text-warm-ink/65">
         Masuk untuk melanjutkan jurnal, melihat arsip refleksi, dan menjaga
         percakapan dengan diri sendiri tetap tersimpan.
@@ -70,7 +85,7 @@ export function LoginForm() {
           </p>
         ) : null}
 
-        {loginMutation.data ? (
+        {loginMutation.data && !pendingNicknameSetup ? (
           <p className="text-sm leading-6 text-warm-ink/65">
             Berhasil masuk sebagai {loginMutation.data.user.name}.
           </p>

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { clearApiAccessToken } from "@/services/api";
+import { logout } from "@/services/auth";
 
 type DashboardHeaderProps = {
   activeItem?: "journals" | "write";
@@ -16,10 +16,20 @@ export function DashboardHeader({
 }: DashboardHeaderProps) {
   const router = useRouter();
   const [isProfileOpen, setIsProfileOpen] = useState(false);
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
 
-  function handleLogout() {
-    clearApiAccessToken();
-    router.replace("/login");
+  async function handleLogout() {
+    if (isLoggingOut) {
+      return;
+    }
+
+    setIsLoggingOut(true);
+
+    try {
+      await logout();
+    } finally {
+      router.replace("/login");
+    }
   }
 
   function handleWriteJournal() {
@@ -109,10 +119,11 @@ export function DashboardHeader({
               <button
                 type="button"
                 role="menuitem"
+                disabled={isLoggingOut}
                 onClick={handleLogout}
-                className="flex min-h-11 w-full items-center rounded-xl px-4 text-left text-sm font-semibold text-red-600 transition-colors hover:bg-red-50"
+                className="flex min-h-11 w-full items-center rounded-xl px-4 text-left text-sm font-semibold text-red-600 transition-colors hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60"
               >
-                Logout
+                {isLoggingOut ? "Keluar..." : "Logout"}
               </button>
             </div>
           ) : null}

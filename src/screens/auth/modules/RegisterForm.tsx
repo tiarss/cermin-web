@@ -1,16 +1,19 @@
 "use client";
 
-import type { FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 import { TextField } from "@/components/ui/TextField";
-import { useRegisterMutation } from "@/services/auth";
+import { type AuthResponse, useRegisterMutation } from "@/services/auth";
 import { AuthDivider } from "./AuthDivider";
+import { NicknameModal } from "./NicknameModal";
 import { OAuthButtons } from "./OAuthButtons";
 
 export function RegisterForm() {
   const router = useRouter();
   const registerMutation = useRegisterMutation();
+  const [pendingNicknameSetup, setPendingNicknameSetup] =
+    useState<AuthResponse | null>(null);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -24,7 +27,12 @@ export function RegisterForm() {
         password: String(formData.get("password") ?? ""),
       },
       {
-        onSuccess: () => {
+        onSuccess: (response) => {
+          if (!response.user.nickname?.trim()) {
+            setPendingNicknameSetup(response);
+            return;
+          }
+
           router.replace("/dashboard");
         },
       },
@@ -33,6 +41,13 @@ export function RegisterForm() {
 
   return (
     <div className="mt-8 space-y-6">
+      {pendingNicknameSetup ? (
+        <NicknameModal
+          defaultValue={pendingNicknameSetup.user.name}
+          onCompleted={() => router.replace("/dashboard")}
+        />
+      ) : null}
+
       <p className="leading-7 text-warm-ink/65">
         Buat ruang pribadi untuk mulai menulis, menerima pantulan lembut, dan
         menyimpan jejak emosi dari waktu ke waktu.
@@ -74,7 +89,7 @@ export function RegisterForm() {
           </p>
         ) : null}
 
-        {registerMutation.data ? (
+        {registerMutation.data && !pendingNicknameSetup ? (
           <p className="text-sm leading-6 text-warm-ink/65">
             Akun berhasil dibuat untuk {registerMutation.data.user.name}.
           </p>

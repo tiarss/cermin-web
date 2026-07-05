@@ -11,6 +11,9 @@ export const API_ENDPOINT = {
     list: "/journals",
     detail: "/journals/:id",
   },
+  users: {
+    profile: "/users/me/profile",
+  },
 } as const;
 
 export function buildEndpoint(

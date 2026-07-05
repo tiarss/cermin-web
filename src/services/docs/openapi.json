@@ -269,6 +269,52 @@
         }
       }
     },
+    "/api/v1/users/me/profile": {
+      "patch": {
+        "summary": "Update current user profile",
+        "description": "Updates the authenticated user's profile after login. The nickname is used to personalize journal reflections.",
+        "tags": ["Users"],
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateProfileRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Profile updated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
     "/api/v1/admin/users": {
       "get": {
         "summary": "List users",
@@ -779,6 +825,18 @@
           }
         }
       },
+      "UpdateProfileRequest": {
+        "type": "object",
+        "required": ["nickname"],
+        "properties": {
+          "nickname": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50,
+            "example": "Bud"
+          }
+        }
+      },
       "AdminCreateUserRequest": {
         "type": "object",
         "required": ["name", "email", "password"],
@@ -809,6 +867,12 @@
             "maxLength": 100,
             "example": "Budi Updated"
           },
+          "nickname": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50,
+            "example": "Bud"
+          },
           "email": {
             "type": "string",
             "format": "email",
@@ -834,6 +898,11 @@
           "name": {
             "type": "string",
             "example": "Budi"
+          },
+          "nickname": {
+            "type": "string",
+            "nullable": true,
+            "example": "Bud"
           },
           "email": {
             "type": "string",
@@ -1058,6 +1127,11 @@
           "name": {
             "type": "string",
             "example": "Budi"
+          },
+          "nickname": {
+            "type": "string",
+            "nullable": true,
+            "example": "Bud"
           },
           "email": {
             "type": "string",

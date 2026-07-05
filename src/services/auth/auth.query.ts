@@ -1,13 +1,20 @@
 "use client";
 
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { setApiAccessToken, type ApiError } from "@/services/api";
-import { login, register, startOAuth } from "./auth.service";
+import {
+  login,
+  register,
+  startOAuth,
+  updateCurrentUserProfile,
+} from "./auth.service";
 import type {
   AuthProvider,
   AuthResponse,
   LoginRequest,
   RegisterRequest,
+  AuthUser,
+  UpdateProfileRequest,
 } from "./type";
 
 function persistAuthToken(response: AuthResponse) {
@@ -33,6 +40,21 @@ export function useLoginMutation() {
     },
     mutationFn: login,
     onSuccess: persistAuthToken,
+  });
+}
+
+export function useUpdateProfileMutation() {
+  const queryClient = useQueryClient();
+
+  return useMutation<AuthUser, ApiError, UpdateProfileRequest>({
+    meta: {
+      loadingMessage: "Menyimpan nama panggilan...",
+      successMessage: "Nama panggilan tersimpan.",
+    },
+    mutationFn: updateCurrentUserProfile,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["auth"] });
+    },
   });
 }
 
