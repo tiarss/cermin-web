@@ -9,6 +9,7 @@ export const API_ENDPOINT = {
   },
   journals: {
     list: "/journals",
+    detail: "/journals/:id",
   },
 } as const;
 

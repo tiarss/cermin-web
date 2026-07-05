@@ -1,5 +1,8 @@
 "use client";
 
+import { useEffect, useSyncExternalStore } from "react";
+import { useRouter } from "next/navigation";
+import { hasApiAccessToken } from "@/services/api";
 import { useSessionCheckQuery } from "@/services/auth";
 
 type SessionGateProps = {
@@ -7,9 +10,21 @@ type SessionGateProps = {
 };
 
 export function SessionGate({ children }: SessionGateProps) {
-  const sessionCheckQuery = useSessionCheckQuery();
+  const router = useRouter();
+  const hasToken = useSyncExternalStore(
+    () => () => undefined,
+    hasApiAccessToken,
+    () => false,
+  );
+  const sessionCheckQuery = useSessionCheckQuery(hasToken === true);
 
-  if (sessionCheckQuery.isPending) {
+  useEffect(() => {
+    if (!hasToken || sessionCheckQuery.error?.statusCode === 401) {
+      router.replace("/login");
+    }
+  }, [hasToken, router, sessionCheckQuery.error?.statusCode]);
+
+  if (!hasToken || sessionCheckQuery.isPending) {
     return (
       <main className="flex min-h-screen items-center justify-center bg-warm-bg px-5 text-warm-ink">
         <p className="text-sm font-semibold text-warm-ink/60">
@@ -20,7 +35,13 @@ export function SessionGate({ children }: SessionGateProps) {
   }
 
   if (sessionCheckQuery.error) {
-    return null;
+    return (
+      <main className="flex min-h-screen items-center justify-center bg-warm-bg px-5 text-warm-ink">
+        <p className="text-sm font-semibold text-red-700">
+          {sessionCheckQuery.error.message}
+        </p>
+      </main>
+    );
   }
 
   return children;

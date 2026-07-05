@@ -28,9 +28,18 @@ function getAccessToken() {
   );
 }
 
+function normalizeAccessToken(token: string) {
+  return token.trim().replace(/^Bearer\s+/i, "");
+}
+
 function getJwtExpiresInSeconds(token: string) {
   try {
-    const payload = JSON.parse(window.atob(token.split(".")[1] ?? ""));
+    const encodedPayload = token.split(".")[1] ?? "";
+    const base64Payload = encodedPayload
+      .replace(/-/g, "+")
+      .replace(/_/g, "/")
+      .padEnd(Math.ceil(encodedPayload.length / 4) * 4, "=");
+    const payload = JSON.parse(window.atob(base64Payload));
     const expiresAt = Number(payload.exp);
 
     if (!expiresAt) {
@@ -80,13 +89,6 @@ apiClient.interceptors.response.use(
   (error: AxiosError) => {
     if (error.response?.status === 401) {
       clearApiAccessToken();
-
-      if (
-        typeof window !== "undefined" &&
-        window.location.pathname.startsWith("/dashboard")
-      ) {
-        window.location.assign("/login");
-      }
     }
 
     return Promise.reject(normalizeApiError(error));
@@ -98,8 +100,10 @@ export function setApiAccessToken(token: string) {
     return;
   }
 
-  window.localStorage.setItem(AUTH_TOKEN_STORAGE_KEY, token);
-  setAuthCookie(token);
+  const accessToken = normalizeAccessToken(token);
+
+  window.localStorage.setItem(AUTH_TOKEN_STORAGE_KEY, accessToken);
+  setAuthCookie(accessToken);
 }
 
 export function clearApiAccessToken() {
@@ -109,4 +113,8 @@ export function clearApiAccessToken() {
 
   window.localStorage.removeItem(AUTH_TOKEN_STORAGE_KEY);
   clearAuthCookie();
+}
+
+export function hasApiAccessToken() {
+  return Boolean(getAccessToken());
 }

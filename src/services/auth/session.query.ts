@@ -1,25 +1,25 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { API_ENDPOINT, apiClient, type ApiError } from "@/services/api";
+import type { ApiError } from "@/services/api";
+import { listJournals } from "@/services/journal";
 
 type SessionCheckResponse = {
   ok: boolean;
 };
 
 async function checkSession() {
-  await apiClient.get(API_ENDPOINT.journals.list, {
-    params: {
-      page: 1,
-      page_size: 1,
-    },
+  await listJournals({
+    page: 1,
+    page_size: 1,
   });
 
   return { ok: true };
 }
 
-export function useSessionCheckQuery() {
+export function useSessionCheckQuery(enabled = true) {
   return useQuery<SessionCheckResponse, ApiError>({
+    enabled,
     queryFn: checkSession,
     queryKey: ["auth", "session"],
     retry: false,
