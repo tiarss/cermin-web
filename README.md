@@ -46,6 +46,8 @@ Project membaca beberapa environment variable:
 ```bash
 NEXT_PUBLIC_API_URL=https://cermin-api.tiarlab.com/api/v1
 NEXT_PUBLIC_API_BASE_PATH=/api/v1
+NEXT_PUBLIC_SITE_URL=https://cermin.tiarlab.com
+NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=google-search-console-token
 AUTH_COOKIE_DOMAIN=.tiarlab.com
 NEXT_PUBLIC_AUTH_COOKIE_DOMAIN=.tiarlab.com
 ```
@@ -54,6 +56,8 @@ Catatan:
 
 - `NEXT_PUBLIC_API_URL` dipakai untuk OAuth redirect dan rewrite API di `next.config.ts`.
 - `NEXT_PUBLIC_API_BASE_PATH` dipakai Axios client. Default-nya `/api/v1`, lalu Next.js rewrite meneruskan request ke API remote.
+- `NEXT_PUBLIC_SITE_URL` dipakai untuk canonical URL, Open Graph, robots, dan sitemap.
+- `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` opsional untuk verifikasi Google Search Console lewat HTML meta tag.
 - `AUTH_COOKIE_DOMAIN` atau `NEXT_PUBLIC_AUTH_COOKIE_DOMAIN` dipakai route logout untuk menghapus cookie lintas subdomain ketika diperlukan.
 
 ## Struktur Utama

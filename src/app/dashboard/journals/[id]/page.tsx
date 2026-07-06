@@ -1,4 +1,13 @@
+import type { Metadata } from "next";
 import { JournalResultView } from "@/screens/dashboard/view/JournalResultView";
+
+export const metadata: Metadata = {
+  title: "Hasil Refleksi",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
 type JournalResultPageProps = {
   params: Promise<{

@@ -25,7 +25,8 @@ export function FeatureSection() {
           </div>
           <p className="max-w-md text-base leading-8 text-warm-ink/62 md:justify-self-end">
             Cermin bukan untuk menilai siapa dirimu. Ia hadir untuk menemani
-            kamu membaca cerita, rasa, dan pola diri dengan lebih utuh.
+            kamu menulis jurnal, membaca rasa, dan melihat pola diri dengan
+            lebih utuh.
           </p>
         </div>
 

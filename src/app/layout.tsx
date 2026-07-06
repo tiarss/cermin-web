@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Inter } from "next/font/google";
 import { QueryProvider } from "@/services/query";
+import { absoluteUrl, siteDescription, siteName, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const inter = Inter({
@@ -17,9 +18,34 @@ const cormorantGaramond = Cormorant_Garamond({
 });
 
 export const metadata: Metadata = {
-  title: "Cermin - Ruang refleksi pribadi",
-  description:
-    "Cermin adalah ruang refleksi pribadi untuk melihat isi hati dan pikiran dengan lebih jujur, utuh, dan lembut.",
+  metadataBase: siteUrl,
+  title: {
+    default: `${siteName} - Jurnal refleksi pribadi`,
+    template: `%s | ${siteName}`,
+  },
+  description: siteDescription,
+  applicationName: siteName,
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: `${siteName} - Jurnal refleksi pribadi`,
+    description: siteDescription,
+    url: absoluteUrl(),
+    siteName,
+    locale: "id_ID",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${siteName} - Jurnal refleksi pribadi`,
+    description: siteDescription,
+  },
+  verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? {
+        google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+      }
+    : undefined,
 };
 
 export default function RootLayout({

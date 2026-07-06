@@ -19,9 +19,9 @@ export function FinalCtaSection() {
           Siap melihat dirimu dengan lebih jujur?
         </h2>
         <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-warm-ink/65">
-          Mulai dari satu kalimat. Cermin akan membantumu memahami apa yang
-          sedang kamu rasakan, tanpa menghakimi dan tanpa terburu-buru memberi
-          jawaban.
+          Mulai dari satu kalimat di jurnal refleksimu. Cermin akan membantumu
+          memahami apa yang sedang kamu rasakan, tanpa menghakimi dan tanpa
+          terburu-buru memberi jawaban.
         </p>
         <Link
           href="/register"

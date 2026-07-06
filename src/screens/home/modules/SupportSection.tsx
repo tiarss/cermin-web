@@ -23,7 +23,10 @@ const supportMoments = [
 
 export function SupportSection() {
   return (
-    <section className="relative overflow-hidden bg-warm-ink px-5 py-24 text-warm-bg sm:px-6 md:px-8 md:py-32 lg:py-36">
+    <section
+      id="refleksi"
+      className="relative scroll-mt-28 overflow-hidden bg-warm-ink px-5 py-24 text-warm-bg sm:px-6 md:px-8 md:py-32 lg:py-36"
+    >
       <div
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_22%_20%,rgba(250,199,117,0.18),transparent_28%),radial-gradient(circle_at_82%_70%,rgba(15,110,86,0.28),transparent_34%)]"
         aria-hidden="true"

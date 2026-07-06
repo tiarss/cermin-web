@@ -16,8 +16,8 @@ export function HowItWorksSection() {
           </h2>
           <p className="mt-6 max-w-md text-base leading-8 text-warm-ink/62">
             Cermin tidak memaksamu punya jawaban. Ia memberi ruang untuk
-            berhenti, melihat lebih dalam, lalu memahami apa yang sedang kamu
-            bawa.
+            menulis jurnal, melihat lebih dalam, lalu memahami apa yang sedang
+            kamu bawa.
           </p>
         </div>
 

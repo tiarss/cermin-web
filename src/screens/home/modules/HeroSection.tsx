@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, PenLine } from "lucide-react";
-import { heroStats, reflectionEmotions } from "../constants";
+import { reflectionEmotions } from "../constants";
 
 export function HeroSection() {
   return (
@@ -21,9 +21,9 @@ export function HeroSection() {
             <span className="journal-underline">utuh</span>.
           </p>
           <p className="mt-6 max-w-xl text-base leading-8 text-warm-ink/65 md:text-lg">
-            Setiap hari kita bercermin untuk melihat wajah. Cermin membantumu
-            berhenti sejenak untuk melihat isi hati dan pikiran, bukan untuk
-            menghakimi, tetapi untuk memahami.
+            Setiap hari kita bercermin untuk melihat wajah. Cermin adalah
+            jurnal refleksi pribadi yang membantumu melihat isi hati, memahami
+            emosi, dan mengenali pola diri dengan lebih jujur.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -43,22 +43,6 @@ export function HeroSection() {
             >
               Masuk ke ruangmu
             </Link>
-          </div>
-
-          <div className="scroll-reveal-stagger mt-12 grid max-w-xl grid-cols-1 gap-3 text-left sm:grid-cols-3 sm:gap-5">
-            {heroStats.map((stat) => (
-              <div
-                key={stat.label}
-                className="rounded-2xl border border-warm-border/70 bg-warm-bg/55 p-4 shadow-[0_14px_34px_rgba(58,58,46,0.05)]"
-              >
-                <p className="font-serif text-3xl font-semibold italic">
-                  {stat.value}
-                </p>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-warm-ink/45">
-                  {stat.label}
-                </p>
-              </div>
-            ))}
           </div>
         </div>
 
@@ -85,10 +69,7 @@ export function HeroSection() {
               </p>
             </div>
 
-            <div
-              id="refleksi"
-              className="mt-8 rounded-3xl border border-teal/15 bg-sage/70 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.5)]"
-            >
+            <div className="mt-8 rounded-3xl border border-teal/15 bg-sage/70 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.5)]">
               <p className="text-xs font-bold uppercase tracking-[0.24em] text-teal">
                 Pantulan Cermin
               </p>
