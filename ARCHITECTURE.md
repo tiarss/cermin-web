@@ -1,32 +1,58 @@
 # Architecture
 
-Dokumen ini menjadi acuan struktur folder dan cara menulis kode di project `cermin-web-app`. Project memakai Next.js App Router, tetapi folder `src/app` dijaga tetap tipis: hanya untuk routing, layout, metadata, dan route state file seperti `loading.tsx`, `error.tsx`, atau `not-found.tsx`.
+Dokumen ini menjadi acuan struktur folder dan cara menulis kode di project `cermin-web-app`. Project memakai Next.js 16 App Router. Folder `src/app` dijaga tetap tipis: route, layout, metadata, route handler, dan state file route saja. UI halaman tinggal di `src/screens`, sedangkan komunikasi API tinggal di `src/services`.
 
 ## Prinsip Utama
 
-- `src/app` hanya menentukan URL dan memanggil screen.
+- `src/app` menentukan URL dan menghubungkan route ke screen.
 - UI halaman berada di `src/screens`.
-- Component kecil dan reusable berada di `src/components`.
-- Module adalah susunan beberapa component yang membentuk bagian besar dari sebuah view.
-- Hook feature-specific berada di dalam screen terkait.
-- Helper murni berada di `src/helpers`.
-- Konfigurasi API dan API helper berada di `src/services`.
-- Type untuk response/request API disimpan di folder feature masing-masing di `src/services`.
+- Komponen kecil dan reusable berada di `src/components`.
+- Module adalah susunan beberapa komponen yang membentuk bagian besar dari sebuah view.
+- API client, query hook, service feature, dan type request/response berada di `src/services`.
+- Utility umum berada di `src/lib`.
+- Next.js Proxy berada di `src/proxy.ts`.
+- Type API feature disimpan dekat service feature masing-masing.
 
-## Struktur Folder
+## Struktur Folder Saat Ini
 
 ```txt
 src/
   app/
     layout.tsx
     page.tsx
-    globals.css
-    (public)/
+    login/
+      page.tsx
+    register/
       page.tsx
     dashboard/
       page.tsx
-      loading.tsx
-      error.tsx
+      journals/
+        page.tsx
+        [id]/
+          page.tsx
+    auth/
+      google/
+        page.tsx
+      apple/
+        page.tsx
+    api/
+      auth/
+        logout/
+          route.ts
+    globals.css
+
+  components/
+    layout/
+      LandingHeader.tsx
+    ui/
+      Button.tsx
+      PopConfirm.tsx
+      Textarea.tsx
+      TextField.tsx
+      sonner.tsx
+
+  lib/
+    utils.ts
 
   screens/
     home/
@@ -36,73 +62,74 @@ src/
         HeroSection.tsx
         FeatureSection.tsx
         HowItWorksSection.tsx
-      hooks/
-        useHomeSomething.ts
+        SupportSection.tsx
+        FinalCtaSection.tsx
+        HomeFooter.tsx
       constants.ts
       index.ts
 
-    journal/
+    auth/
       view/
-        JournalView.tsx
+        LoginView.tsx
+        RegisterView.tsx
       modules/
-        JournalEditor.tsx
-        ReflectionPanel.tsx
-        JournalHistory.tsx
-      hooks/
-        useJournalDraft.ts
+        AuthShell.tsx
+        LoginForm.tsx
+        RegisterForm.tsx
+        OAuthButtons.tsx
+        NicknameModal.tsx
+        AuthDivider.tsx
+        AuthErrorSnackbar.tsx
       constants.ts
       index.ts
 
-  components/
-    ui/
-      Button.tsx
-      Input.tsx
-      Textarea.tsx
-      Modal.tsx
-    layout/
-      LandingHeader.tsx
-      AppShell.tsx
-    feedback/
-      EmptyState.tsx
-      LoadingState.tsx
-      ErrorState.tsx
+    dashboard/
+      view/
+        DashboardView.tsx
+        JournalListView.tsx
+        JournalResultView.tsx
+      modules/
+        DashboardHeader.tsx
+        JournalComposer.tsx
+        ModeChooser.tsx
+        SessionGate.tsx
+      constants.ts
+      index.ts
 
   services/
     api/
       client.ts
       endpoint.ts
       error.ts
-      type.ts
-    journal/
-      journal.service.ts
+      index.ts
       type.ts
     auth/
+      auth.query.ts
       auth.service.ts
+      oauth.ts
+      index.ts
       type.ts
-    reflection/
-      reflection.service.ts
+    journal/
+      journal.query.ts
+      journal.service.ts
+      index.ts
       type.ts
+    query/
+      QueryProvider.tsx
+      index.ts
+    docs/
+      openapi.json
 
-  helpers/
-    formatDate.ts
-    cn.ts
-    storage.ts
-
-  constants/
-    route.ts
-    env.ts
-
-  types/
-    common.ts
+  proxy.ts
 ```
 
-Catatan penamaan: folder container memakai bentuk plural karena berisi banyak file (`screens`, `components`, `services`, `helpers`). Nama konsepnya tetap sama dengan kebutuhan: screen, component, service, helper.
+Folder tambahan seperti `src/hooks`, `src/constants`, atau `src/types` boleh ditambahkan nanti jika benar-benar ada kebutuhan lintas feature. Jangan membuat folder global hanya untuk satu pemakaian lokal.
 
 ## Aturan `src/app`
 
-`src/app` adalah boundary routing Next.js. File di sini sebaiknya pendek dan hanya menghubungkan route ke screen.
+`src/app` adalah boundary routing Next.js. File di sini sebaiknya pendek dan hanya menghubungkan route ke screen, redirect, route handler, atau layout.
 
-Contoh:
+Contoh route tipis:
 
 ```tsx
 import { HomeView } from "@/screens/home";
@@ -114,25 +141,40 @@ export default function Page() {
 
 Yang boleh ada di `src/app`:
 
-- `layout.tsx` untuk root layout, font, metadata, provider global.
+- `layout.tsx` untuk root layout, font, metadata, dan provider global.
 - `page.tsx` untuk route entry.
-- `loading.tsx`, `error.tsx`, `not-found.tsx` untuk state route.
+- `loading.tsx`, `error.tsx`, dan `not-found.tsx` jika route butuh state khusus.
 - route group seperti `(public)` atau `(protected)` jika butuh membagi layout tanpa mengubah URL.
-- `route.ts` hanya jika perlu API route dari Next.js.
+- `route.ts` untuk API route atau backend-for-frontend endpoint kecil.
+- redirect route seperti `src/app/auth/google/page.tsx`.
 
 Yang tidak boleh jadi kebiasaan di `src/app`:
 
 - JSX halaman yang panjang.
-- Business logic.
-- API helper.
-- Component kecil yang reusable.
+- Business logic halaman.
+- API helper feature.
+- Komponen kecil yang reusable.
 - Custom hook feature.
+
+Untuk Next.js 16, `params` dan `searchParams` pada page dapat berbentuk `Promise`. Ikuti pola lokal saat membaca nilai:
+
+```tsx
+type PageProps = {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
+
+export default async function Page({ searchParams }: PageProps) {
+  const params = await searchParams;
+
+  return <DashboardView initialMode={params.mode === "mirror" ? "mirror" : null} />;
+}
+```
 
 ## Aturan `src/screens`
 
 Setiap feature atau halaman besar punya folder sendiri di `src/screens/<feature>`.
 
-Struktur minimal:
+Struktur umum:
 
 ```txt
 screens/
@@ -142,19 +184,15 @@ screens/
     modules/
       FeatureHeader.tsx
       FeatureContent.tsx
-    hooks/
-      useFeatureName.ts
     constants.ts
     index.ts
 ```
 
-`view/` berisi root UI untuk route. View bertugas menyusun module, mengambil data yang dibutuhkan, dan menjadi entry utama yang dipanggil oleh `src/app`.
+`view/` berisi root UI untuk route. View bertugas menyusun module, menerima initial props dari `src/app`, dan menjadi entry utama yang dipanggil route.
 
-`modules/` berisi bagian halaman yang lebih besar dari component kecil, misalnya `HeroSection`, `JournalEditor`, `PricingTable`, atau `ReflectionPanel`. Module boleh memanggil component kecil dari `src/components`.
+`modules/` berisi bagian halaman yang lebih besar dari komponen kecil, misalnya `HeroSection`, `JournalComposer`, `ModeChooser`, atau `LoginForm`. Module boleh memanggil komponen kecil dari `src/components`.
 
-`hooks/` berisi custom hook yang hanya relevan untuk screen tersebut. Jika hook dipakai lintas screen, pindahkan ke `src/hooks` atau `src/helpers` sesuai sifatnya.
-
-`constants.ts` berisi data statis milik screen, seperti menu lokal, copy section, atau pilihan filter.
+`constants.ts` berisi data statis milik screen, seperti copy section, menu lokal, pilihan mode, atau daftar fitur.
 
 `index.ts` menjadi public export screen agar import tetap bersih:
 
@@ -162,33 +200,34 @@ screens/
 export { HomeView } from "./view/HomeView";
 ```
 
+Hook feature-specific boleh ditambahkan di `src/screens/<feature>/hooks` jika logic client-side mulai kompleks dan hanya dipakai oleh screen tersebut.
+
 ## Aturan `src/components`
 
-`src/components` berisi component kecil, reusable, dan tidak tahu konteks bisnis terlalu dalam.
+`src/components` berisi komponen kecil, reusable, dan tidak tahu konteks bisnis terlalu dalam.
 
-Contoh component yang cocok:
+Contoh komponen yang cocok:
 
 - `Button`
-- `Input`
+- `TextField`
 - `Textarea`
-- `Modal`
-- `EmptyState`
-- `LoadingState`
+- `PopConfirm`
 - `LandingHeader`
-- `AppShell`
+- `Toaster`
 
-Component di folder ini menerima data lewat props. Hindari memanggil service API langsung dari component kecil. Jika component perlu interaksi client-side, tambahkan `"use client"` hanya di file component yang memang butuh state, event handler, effect, browser API, atau custom hook.
+Komponen di folder ini menerima data lewat props. Hindari memanggil service API langsung dari komponen kecil. Jika komponen perlu interaksi client-side, tambahkan `"use client"` hanya di file yang memang butuh state, event handler, effect, browser API, atau custom hook client.
 
 ## Aturan `src/services`
 
-`src/services` bertugas mengelola komunikasi API.
+`src/services` mengelola komunikasi API, state server di browser, dan type API.
 
 `services/api` adalah fondasi umum:
 
-- `client.ts` untuk wrapper `fetch`, base URL, header default, dan handling JSON.
-- `endpoint.ts` untuk daftar endpoint global atau helper builder URL.
-- `error.ts` untuk normalisasi error API.
-- `type.ts` untuk type umum API seperti `ApiResponse`, `ApiError`, atau pagination.
+- `client.ts` membuat Axios client, base URL, default header, token persistence, dan response interceptor.
+- `endpoint.ts` menyimpan daftar endpoint dan helper `buildEndpoint`.
+- `error.ts` menormalisasi error API.
+- `type.ts` menyimpan type umum API.
+- `index.ts` menjadi public export untuk API helper.
 
 Setiap feature API punya folder sendiri:
 
@@ -196,19 +235,40 @@ Setiap feature API punya folder sendiri:
 services/
   journal/
     journal.service.ts
+    journal.query.ts
     type.ts
+    index.ts
 ```
 
-Contoh pola service:
+Pola service:
 
 ```ts
-import { apiClient } from "@/services/api/client";
-import type { JournalEntry, CreateJournalPayload } from "./type";
+import { API_ENDPOINT, apiClient } from "@/services/api";
+import type { CreateJournalRequest, JournalEntry } from "./type";
 
-export async function createJournal(payload: CreateJournalPayload) {
-  return apiClient<JournalEntry>("/journals", {
-    method: "POST",
-    body: JSON.stringify(payload),
+export async function createJournal(payload: CreateJournalRequest) {
+  const response = await apiClient.post<JournalEntry>(
+    API_ENDPOINT.journals.list,
+    payload,
+  );
+
+  return response.data;
+}
+```
+
+Pola query hook:
+
+```ts
+"use client";
+
+import { useMutation } from "@tanstack/react-query";
+import type { ApiError } from "@/services/api";
+import { createJournal } from "./journal.service";
+import type { CreateJournalRequest, JournalEntry } from "./type";
+
+export function useCreateJournalMutation() {
+  return useMutation<JournalEntry, ApiError, CreateJournalRequest>({
+    mutationFn: createJournal,
   });
 }
 ```
@@ -216,31 +276,102 @@ export async function createJournal(payload: CreateJournalPayload) {
 Aturan service:
 
 - File service tidak berisi JSX.
-- Semua request/response type feature berada di `type.ts` dalam folder feature tersebut.
+- Request/response type feature berada di `type.ts` dalam folder feature tersebut.
 - Service feature memakai `services/api/client.ts`, bukan memanggil `fetch` mentah berulang-ulang.
+- Query hook client berada di `*.query.ts` dan diawali `"use client"`.
 - Jangan taruh state UI di service.
 
-## Aturan `src/helpers`
+## Query Provider
 
-`src/helpers` berisi function murni atau utilitas kecil yang bisa dipakai lintas feature.
+`src/services/query/QueryProvider.tsx` dipasang di root layout. Provider ini:
 
-Contoh:
+- membuat `QueryClient`;
+- mengatur default query behavior;
+- menampilkan toast sukses, loading, dan error berdasarkan `meta`;
+- memasang `Toaster`.
 
-- format tanggal.
-- normalisasi string.
-- class name helper.
-- parsing sederhana.
-- local storage wrapper.
+Jika menambah mutation atau query baru, gunakan `meta` untuk pesan toast ketika flow-nya user-facing:
 
-Helper tidak boleh bergantung pada UI. Jika helper hanya relevan untuk satu screen, simpan dekat screen tersebut lebih dulu.
+```ts
+meta: {
+  loadingMessage: "Menyimpan...",
+  successMessage: "Berhasil disimpan.",
+  errorMessage: "Data belum berhasil dimuat.",
+}
+```
 
-## Folder Tambahan
+Set `toast: false` di `meta` jika query atau mutation tidak boleh memunculkan toast.
 
-`src/constants` dipakai untuk konstanta global seperti route path, env key, atau konfigurasi aplikasi yang tidak spesifik ke satu screen.
+## API, OAuth, dan Session
 
-`src/types` dipakai untuk type global yang tidak melekat pada satu service feature, misalnya `Nullable<T>`, `OptionItem`, atau type domain yang dipakai lintas banyak layer. Type request/response API tetap tinggal di `src/services/<feature>/type.ts`.
+Alur API utama:
 
-`src/hooks` boleh ditambahkan nanti hanya untuk hook yang benar-benar global. Hook milik halaman tetap di `src/screens/<feature>/hooks`.
+```txt
+screen/module
+  -> services/<feature>/*.query.ts
+    -> services/<feature>/*.service.ts
+      -> services/api/client.ts
+        -> /api/v1/* rewrite
+          -> NEXT_PUBLIC_API_URL
+```
+
+`next.config.ts` me-rewrite `/api/v1/:path*` ke `NEXT_PUBLIC_API_URL`. Axios memakai `NEXT_PUBLIC_API_BASE_PATH` dan default-nya `/api/v1`, sehingga request browser tetap melewati origin web app.
+
+Auth token disimpan oleh `setApiAccessToken` ke:
+
+- `localStorage` dengan key `cermin.accessToken`;
+- cookie `auth_token` untuk redirect ringan di Next.js Proxy.
+
+`src/app/api/auth/logout/route.ts` menghapus cookie sesi, termasuk domain cookie ketika `AUTH_COOKIE_DOMAIN` atau `NEXT_PUBLIC_AUTH_COOKIE_DOMAIN` tersedia.
+
+OAuth start route berada di:
+
+- `src/app/auth/google/page.tsx`
+- `src/app/auth/apple/page.tsx`
+
+Keduanya memakai `redirect(getOAuthStartUrl(provider))`.
+
+## Next.js Proxy
+
+Next.js 16 memakai istilah Proxy, bukan Middleware. File proxy project ada di `src/proxy.ts`.
+
+Proxy saat ini dipakai untuk redirect ringan:
+
+- pengguna yang sudah punya cookie `auth_token`;
+- ketika membuka `/login` atau `/register`;
+- akan diarahkan ke `/dashboard`.
+
+Jangan memakai Proxy untuk data fetching berat atau full session validation. Proxy cocok untuk pemeriksaan cepat berbasis request seperti cookie, header, redirect, atau rewrite ringan.
+
+## Server dan Client Component
+
+Default App Router adalah Server Component. Gunakan Server Component untuk route entry, layout, dan UI statis.
+
+Gunakan `"use client"` hanya ketika file membutuhkan:
+
+- `useState`, `useEffect`, atau hook React client lainnya.
+- event handler seperti `onClick` dan `onChange`.
+- browser API seperti `window`, `localStorage`, atau `navigator`.
+- TanStack Query hook.
+- custom hook yang bergantung pada client behavior.
+
+Jika hanya satu module yang interaktif, jadikan module itu Client Component. Jangan menjadikan seluruh view client component kecuali memang seluruh view membutuhkan state atau browser API.
+
+## Utility
+
+`src/lib/utils.ts` berisi utility umum. Saat ini pola utama adalah helper class name seperti `cn`.
+
+Jika utility hanya relevan untuk satu feature, simpan dekat feature tersebut lebih dulu. Pindahkan ke `src/lib` hanya ketika sudah dipakai lintas feature.
+
+## Naming Convention
+
+- View: `HomeView.tsx`, `LoginView.tsx`, `DashboardView.tsx`.
+- Module: `HeroSection.tsx`, `JournalComposer.tsx`, `SessionGate.tsx`.
+- Component: `Button.tsx`, `TextField.tsx`, `LandingHeader.tsx`.
+- Service: `journal.service.ts`, `auth.service.ts`.
+- Query hook: `journal.query.ts`, `auth.query.ts`, `session.query.ts`.
+- API type per feature: `type.ts`.
+- Barrel export: `index.ts`.
 
 ## Alur Data
 
@@ -249,91 +380,31 @@ src/app route
   -> screens/<feature>/view
     -> screens/<feature>/modules
       -> components
-    -> screens/<feature>/hooks
-    -> services/<feature>
-      -> services/api/client
-    -> helpers
+    -> services/<feature>/*.query
+      -> services/<feature>/*.service
+        -> services/api/client
+    -> lib/utils
 ```
 
 Dengan alur ini, route tetap tipis, view mudah dibaca, module bisa dipisah per bagian halaman, dan API logic tidak tercampur dengan JSX.
 
-## Server dan Client Component
-
-Default Next.js App Router adalah Server Component. Gunakan Server Component untuk render data dan mengurangi JavaScript di browser.
-
-Gunakan `"use client"` hanya ketika file membutuhkan:
-
-- `useState`, `useEffect`, atau hook React client lainnya.
-- event handler seperti `onClick` dan `onChange`.
-- browser API seperti `window`, `localStorage`, atau `navigator`.
-- custom hook yang bergantung pada client behavior.
-
-Jika hanya satu module yang interaktif, jadikan module itu Client Component. Jangan menjadikan seluruh view client component kecuali memang seluruh view membutuhkan state/browser API.
-
-## Naming Convention
-
-- View: `HomeView.tsx`, `JournalView.tsx`.
-- Module: `HeroSection.tsx`, `JournalEditor.tsx`.
-- Component: `Button.tsx`, `LandingHeader.tsx`.
-- Hook: `useJournalDraft.ts`.
-- Service: `journal.service.ts`, `auth.service.ts`.
-- API type per feature: `type.ts`.
-- Helper: `formatDate.ts`, `cn.ts`.
-
-## Contoh Implementasi Route Home
-
-```txt
-src/app/page.tsx
-src/screens/home/index.ts
-src/screens/home/view/HomeView.tsx
-src/screens/home/modules/HeroSection.tsx
-src/screens/home/modules/FeatureSection.tsx
-src/components/layout/LandingHeader.tsx
-```
-
-`src/app/page.tsx`:
-
-```tsx
-import { HomeView } from "@/screens/home";
-
-export default function Page() {
-  return <HomeView />;
-}
-```
-
-`src/screens/home/view/HomeView.tsx`:
-
-```tsx
-import { LandingHeader } from "@/components/layout/LandingHeader";
-import { FeatureSection } from "../modules/FeatureSection";
-import { HeroSection } from "../modules/HeroSection";
-
-export function HomeView() {
-  return (
-    <main>
-      <LandingHeader />
-      <HeroSection />
-      <FeatureSection />
-    </main>
-  );
-}
-```
-
-## Migrasi Dari Struktur Saat Ini
-
-Struktur awal project masih sederhana. Saat mulai merapikan:
-
-1. Pindahkan isi panjang `src/app/page.tsx` ke `src/screens/home/view/HomeView.tsx`.
-2. Pecah section besar dari home ke `src/screens/home/modules`.
-3. Pindahkan `src/components/LandingHeader.tsx` ke `src/components/layout/LandingHeader.tsx`.
-4. Ubah `src/app/page.tsx` agar hanya return `<HomeView />`.
-5. Tambahkan service feature hanya ketika API benar-benar mulai dipakai.
-
 ## Checklist Saat Menambah Feature Baru
 
+- Buat route tipis di `src/app/.../page.tsx`.
 - Buat `src/screens/<feature>/view/<Feature>View.tsx`.
 - Buat module di `src/screens/<feature>/modules` jika view mulai panjang.
-- Buat hook di `src/screens/<feature>/hooks` hanya jika logic client-side cukup kompleks.
+- Buat `src/screens/<feature>/constants.ts` jika ada data statis lokal.
 - Buat `src/services/<feature>/<feature>.service.ts` jika feature memanggil API.
+- Buat `src/services/<feature>/<feature>.query.ts` jika API dipakai lewat TanStack Query.
 - Buat `src/services/<feature>/type.ts` untuk request/response type API.
-- Import screen dari `src/app/.../page.tsx`, bukan menulis UI langsung di route.
+- Export public API feature dari `src/services/<feature>/index.ts`.
+- Import screen dari route, bukan menulis UI panjang langsung di `src/app`.
+
+## Catatan Dokumentasi Next.js
+
+Project ini memakai Next.js 16. Sebelum mengubah routing, proxy, caching, route handler, atau file convention Next.js, baca dokumentasi lokal di `node_modules/next/dist/docs/`. Dokumentasi yang relevan untuk arsitektur ini:
+
+- `01-app/01-getting-started/02-project-structure.md`
+- `01-app/01-getting-started/03-layouts-and-pages.md`
+- `01-app/01-getting-started/05-server-and-client-components.md`
+- `01-app/01-getting-started/16-proxy.md`
