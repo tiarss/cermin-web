@@ -17,6 +17,7 @@ export type {
   JournalEntry,
   JournalListParams,
   JournalListResponse,
+  JournalMode,
   JournalReflection,
   ReflectionEmotionScore,
   ReflectionHiddenLanguage,

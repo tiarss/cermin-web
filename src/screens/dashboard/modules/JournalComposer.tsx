@@ -2,15 +2,58 @@
 
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
+import type { JournalEmotion } from "@/services/journal";
 import { useCreateJournalMutation } from "@/services/journal";
+import {
+  journalEmotionOptions,
+  type DashboardMode,
+} from "../constants";
 
 const MIN_CONTENT_LENGTH = 50;
 
-export function JournalComposer() {
+type JournalComposerProps = {
+  mode: Extract<DashboardMode, "mirror" | "free_write">;
+};
+
+const composerCopy = {
+  free_write: {
+    eyebrow: "Simpan jejak hari ini",
+    helperReady: "Jejak ini akan tersimpan tanpa pantulan AI.",
+    helperWaiting: "Pilih satu rasa agar jejak ini punya penanda.",
+    pending: "Menyimpan...",
+    submit: "Simpan Jejak",
+    title: "Apa yang ingin kamu simpan apa adanya?",
+  },
+  mirror: {
+    eyebrow: "Bagikan ceritamu hari ini",
+    helperReady: "Cermin mengingat perjalananmu",
+    helperWaiting: "Lanjutkan sedikit lagi untuk bercermin...",
+    pending: "Membaca...",
+    submit: "Cerminkan",
+    title: "Apa yang sedang mengisi ruang di hatimu?",
+  },
+} satisfies Record<
+  JournalComposerProps["mode"],
+  {
+    eyebrow: string;
+    helperReady: string;
+    helperWaiting: string;
+    pending: string;
+    submit: string;
+    title: string;
+  }
+>;
+
+export function JournalComposer({ mode }: JournalComposerProps) {
   const router = useRouter();
   const [content, setContent] = useState("");
+  const [selectedEmotion, setSelectedEmotion] = useState<JournalEmotion | null>(
+    null,
+  );
   const [isLeaving, setIsLeaving] = useState(false);
   const createJournalMutation = useCreateJournalMutation();
+  const isFreeWrite = mode === "free_write";
+  const copy = composerCopy[mode];
   const trimmedContent = content.trim();
   const remainingCharacters = Math.max(
     MIN_CONTENT_LENGTH - trimmedContent.length,
@@ -18,6 +61,7 @@ export function JournalComposer() {
   );
   const canSubmit =
     trimmedContent.length >= MIN_CONTENT_LENGTH &&
+    (!isFreeWrite || selectedEmotion !== null) &&
     !createJournalMutation.isPending;
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -30,7 +74,9 @@ export function JournalComposer() {
     createJournalMutation.mutate(
       {
         content: trimmedContent,
+        dominant_emotion: isFreeWrite ? selectedEmotion : null,
         is_crisis: false,
+        mode: isFreeWrite ? "free_write" : "reflective",
         title: null,
       },
       {
@@ -52,10 +98,10 @@ export function JournalComposer() {
     >
       <div className="text-center">
         <p className="text-xs font-bold uppercase tracking-[0.5em] text-warm-ink/35">
-          Bagikan ceritamu hari ini
+          {copy.eyebrow}
         </p>
         <h1 className="mt-5 font-serif text-3xl font-semibold italic leading-tight text-warm-ink/55 md:text-4xl">
-          Apa yang sedang mengisi ruang di hatimu?
+          {copy.title}
         </h1>
       </div>
 
@@ -74,6 +120,39 @@ export function JournalComposer() {
           aria-label="Isi jurnal"
         />
 
+        {isFreeWrite ? (
+          <fieldset className="mb-7 border-t border-warm-border pt-6">
+            <legend className="text-xs font-bold uppercase tracking-[0.28em] text-warm-ink/30">
+              Rasa yang paling dekat
+            </legend>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {journalEmotionOptions.map((emotion) => {
+                const isSelected = selectedEmotion === emotion;
+
+                return (
+                  <button
+                    key={emotion}
+                    type="button"
+                    onClick={() => setSelectedEmotion(emotion)}
+                    className={`min-h-10 rounded-full border px-4 text-sm font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-warm-accent focus:ring-offset-2 focus:ring-offset-warm-paper ${
+                      isSelected
+                        ? "border-warm-ink bg-warm-ink text-warm-bg"
+                        : "border-warm-border bg-warm-bg/65 text-warm-ink/60 hover:border-warm-accent/40 hover:text-warm-ink"
+                    }`}
+                    aria-pressed={isSelected}
+                  >
+                    {emotion}
+                  </button>
+                );
+              })}
+            </div>
+            <p className="mt-3 text-sm leading-6 text-warm-ink/45">
+              Cermin hanya menyimpan penanda rasa ini. Tidak ada pantulan AI
+              untuk mode Simpan Jejak.
+            </p>
+          </fieldset>
+        ) : null}
+
         <div className="border-t border-warm-border pt-6">
           {createJournalMutation.error ? (
             <p className="mb-5 text-sm leading-6 text-red-700">
@@ -89,8 +168,10 @@ export function JournalComposer() {
               </p>
               <p className="mt-2 font-serif text-sm italic leading-6 text-warm-ink/45">
                 {remainingCharacters > 0
-                  ? "Lanjutkan sedikit lagi untuk bercermin..."
-                  : "Cermin mengingat perjalananmu"}
+                  ? "Lanjutkan sedikit lagi untuk menyimpan..."
+                  : isFreeWrite && !selectedEmotion
+                    ? copy.helperWaiting
+                    : copy.helperReady}
               </p>
             </div>
 
@@ -107,7 +188,7 @@ export function JournalComposer() {
                 ✧
               </span>
               <span>
-                {createJournalMutation.isPending ? "Membaca..." : "Cerminkan"}
+                {createJournalMutation.isPending ? copy.pending : copy.submit}
               </span>
               {createJournalMutation.isPending ? (
                 <span className="flex items-center gap-1">
@@ -120,7 +201,7 @@ export function JournalComposer() {
           </div>
 
           <p className="mt-5 font-serif text-sm italic text-warm-ink/45">
-            ✧ Cermin mengingat perjalananmu
+            ✧ {isFreeWrite ? "Jejakmu tersimpan di Cermin" : "Cermin mengingat perjalananmu"}
           </p>
         </div>
 

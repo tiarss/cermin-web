@@ -26,8 +26,8 @@ export function useCreateJournalMutation() {
 
   return useMutation<JournalEntry, ApiError, CreateJournalRequest>({
     meta: {
-      loadingMessage: "Membaca jurnalmu...",
-      successMessage: "Jurnal berhasil disimpan. Refleksimu sudah siap.",
+      loadingMessage: "Menyimpan jurnalmu...",
+      successMessage: "Jurnal berhasil disimpan.",
     },
     mutationFn: createJournal,
     onSuccess: () => {

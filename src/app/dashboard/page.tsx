@@ -21,7 +21,8 @@ function getSearchParam(value: string | string[] | undefined) {
 export default async function Page({ searchParams }: DashboardPageProps) {
   const params = await searchParams;
   const mode = getSearchParam(params.mode);
-  const initialMode: DashboardMode | null = mode === "mirror" ? "mirror" : null;
+  const initialMode: DashboardMode | null =
+    mode === "mirror" || mode === "free_write" ? mode : null;
 
   return <DashboardView initialMode={initialMode} />;
 }

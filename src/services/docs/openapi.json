@@ -588,7 +588,7 @@
     "/api/v1/journals": {
       "post": {
         "summary": "Create journal entry",
-        "description": "Creates a journal entry for the authenticated user and generates a reflection.",
+        "description": "Creates a journal entry for the authenticated user. Reflective mode generates AI feedback; free_write mode stores the journal without reflection.",
         "tags": ["Journals"],
         "security": [
           {
@@ -991,6 +991,20 @@
             "maxLength": 20000,
             "example": "Today felt heavy, but I noticed one small thing I am grateful for."
           },
+          "mode": {
+            "type": "string",
+            "enum": ["reflective", "free_write"],
+            "default": "reflective",
+            "description": "Journal creation mode. reflective generates AI feedback; free_write stores the entry without AI reflection.",
+            "example": "reflective"
+          },
+          "dominant_emotion": {
+            "type": "string",
+            "nullable": true,
+            "enum": ["Senang", "Sedih", "Marah", "Cemas", "Tenang", "Lelah", "Harapan", "Kecewa", "Malu", "Bersalah", "Kesepian", "Bingung", "Hampa", "Stres", "Syukur", "Lainnya"],
+            "description": "User-selected emotion. Required when mode is free_write; ignored for reflective mode.",
+            "example": "Tenang"
+          },
           "is_crisis": {
             "type": "boolean",
             "default": false,
@@ -1020,6 +1034,17 @@
           "content": {
             "type": "string",
             "example": "Today felt heavy, but I noticed one small thing I am grateful for."
+          },
+          "mode": {
+            "type": "string",
+            "enum": ["reflective", "free_write"],
+            "example": "reflective"
+          },
+          "dominant_emotion": {
+            "type": "string",
+            "nullable": true,
+            "enum": ["Senang", "Sedih", "Marah", "Cemas", "Tenang", "Lelah", "Harapan", "Kecewa", "Malu", "Bersalah", "Kesepian", "Bingung", "Hampa", "Stres", "Syukur", "Lainnya"],
+            "example": "Harapan"
           },
           "is_crisis": {
             "type": "boolean",
@@ -1054,7 +1079,7 @@
           "dominant_emotion": {
             "type": "string",
             "nullable": true,
-            "enum": ["Senang", "Sedih", "Marah", "Cemas", "Tenang", "Lelah", "Harapan", "Lainnya"],
+            "enum": ["Senang", "Sedih", "Marah", "Cemas", "Tenang", "Lelah", "Harapan", "Kecewa", "Malu", "Bersalah", "Kesepian", "Bingung", "Hampa", "Stres", "Syukur", "Lainnya"],
             "example": "Harapan"
           },
           "summaries": {
@@ -1131,7 +1156,7 @@
         "properties": {
           "label": {
             "type": "string",
-            "enum": ["Senang", "Sedih", "Marah", "Cemas", "Tenang", "Lelah", "Harapan", "Lainnya"],
+            "enum": ["Senang", "Sedih", "Marah", "Cemas", "Tenang", "Lelah", "Harapan", "Kecewa", "Malu", "Bersalah", "Kesepian", "Bingung", "Hampa", "Stres", "Syukur", "Lainnya"],
             "example": "Harapan"
           },
           "percentage": {

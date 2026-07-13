@@ -20,11 +20,15 @@ export function DashboardView({ initialMode = null }: DashboardViewProps) {
     <SessionGate>
       <main className="min-h-screen bg-warm-bg px-5 pb-16 text-warm-ink sm:px-6 md:px-8">
         <DashboardHeader
-          activeItem={activeMode === "mirror" ? "write" : undefined}
+          activeItem={
+            activeMode === "mirror" || activeMode === "free_write"
+              ? "write"
+              : undefined
+          }
           onWriteJournal={() => setActiveMode("mirror")}
         />
-        {activeMode === "mirror" ? (
-          <JournalComposer />
+        {activeMode === "mirror" || activeMode === "free_write" ? (
+          <JournalComposer key={activeMode} mode={activeMode} />
         ) : (
           <ModeChooser onSelectMode={setActiveMode} />
         )}

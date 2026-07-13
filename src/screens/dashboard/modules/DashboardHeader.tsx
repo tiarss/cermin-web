@@ -98,7 +98,7 @@ export function DashboardHeader({
                 : "hover:bg-warm-bg hover:text-warm-ink"
             }`}
           >
-            Tulis Journal
+            Tulis Jurnal
           </button>
           <button
             type="button"

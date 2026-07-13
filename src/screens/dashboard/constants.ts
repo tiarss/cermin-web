@@ -1,3 +1,5 @@
+import type { JournalEmotion } from "@/services/journal";
+
 export const dashboardModes = [
   {
     description:
@@ -5,6 +7,13 @@ export const dashboardModes = [
     icon: "✧",
     id: "mirror",
     label: "Cerminkan",
+  },
+  {
+    description:
+      "Aku ingin menulis bebas dan menyimpan jejaknya, tanpa pantulan AI.",
+    icon: "◌",
+    id: "free_write",
+    label: "Simpan Jejak",
   },
   {
     description:
@@ -17,3 +26,22 @@ export const dashboardModes = [
 ] as const;
 
 export type DashboardMode = (typeof dashboardModes)[number]["id"];
+
+export const journalEmotionOptions = [
+  "Senang",
+  "Sedih",
+  "Marah",
+  "Cemas",
+  "Tenang",
+  "Lelah",
+  "Harapan",
+  "Kecewa",
+  "Malu",
+  "Bersalah",
+  "Kesepian",
+  "Bingung",
+  "Hampa",
+  "Stres",
+  "Syukur",
+  "Lainnya",
+] as const satisfies readonly JournalEmotion[];

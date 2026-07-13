@@ -36,10 +36,13 @@ export function JournalListView() {
     }
 
     return journals.filter((journal) => {
+      const emotion =
+        journal.dominant_emotion ?? journal.reflection?.dominant_emotion;
       const searchableText = [
         journal.title,
         journal.content,
-        journal.reflection?.dominant_emotion,
+        emotion,
+        journal.mode === "free_write" ? "Simpan Jejak" : null,
         formatJournalDate(journal.created_at),
       ]
         .filter(Boolean)
@@ -121,7 +124,7 @@ export function JournalListView() {
                 onClick={() => router.push("/dashboard?mode=mirror")}
                 className="mt-7 min-h-12 rounded-full bg-warm-ink px-8 text-sm font-semibold text-warm-bg"
               >
-                Tulis Journal
+                Tulis Jurnal
               </button>
             </div>
           ) : null}
@@ -139,41 +142,51 @@ export function JournalListView() {
 
           {filteredJournals.length ? (
             <div className="mt-16 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-              {filteredJournals.map((journal, index) => (
-                <button
-                  key={journal.id}
-                  type="button"
-                  onClick={() => openJournal(journal.id)}
-                  className="letter-envelope group"
-                  data-opening={openingJournalId === journal.id ? "true" : undefined}
-                  style={
-                    {
-                      "--letter-tilt": `${index % 2 === 0 ? -1.4 : 1.4}deg`,
-                    } as CSSProperties
-                  }
-                >
-                  <span className="letter-envelope__back" aria-hidden="true" />
-                  <span className="letter-envelope__side letter-envelope__side--left" aria-hidden="true" />
-                  <span className="letter-envelope__side letter-envelope__side--right" aria-hidden="true" />
-                  <span className="letter-envelope__bottom" aria-hidden="true" />
-                  <span className="letter-envelope__flap" aria-hidden="true" />
-                  <span className="letter-envelope__paper" aria-hidden="true" />
-                  <div className="letter-envelope__content">
-                    <p className="font-serif text-sm italic text-warm-ink/35">
-                      {formatJournalDate(journal.created_at)}
-                    </p>
-                    <p className="mt-5 line-clamp-3 font-serif text-lg font-semibold italic leading-7 text-warm-ink/62">
-                      &quot;{journal.title || journal.content}&quot;
-                    </p>
-                    <div className="mt-8 flex items-end justify-between gap-4">
-                      <span className="text-[0.68rem] font-bold uppercase tracking-[0.28em] text-warm-ink/35">
-                        {journal.reflection?.dominant_emotion ?? "Jurnal"}
-                      </span>
-                      <span className="wax-seal letter-envelope__seal" />
+              {filteredJournals.map((journal, index) => {
+                const emotion =
+                  journal.dominant_emotion ?? journal.reflection?.dominant_emotion;
+
+                return (
+                  <button
+                    key={journal.id}
+                    type="button"
+                    onClick={() => openJournal(journal.id)}
+                    className="letter-envelope group"
+                    data-opening={
+                      openingJournalId === journal.id ? "true" : undefined
+                    }
+                    style={
+                      {
+                        "--letter-tilt": `${index % 2 === 0 ? -1.4 : 1.4}deg`,
+                      } as CSSProperties
+                    }
+                  >
+                    <span className="letter-envelope__back" aria-hidden="true" />
+                    <span className="letter-envelope__side letter-envelope__side--left" aria-hidden="true" />
+                    <span className="letter-envelope__side letter-envelope__side--right" aria-hidden="true" />
+                    <span className="letter-envelope__bottom" aria-hidden="true" />
+                    <span className="letter-envelope__flap" aria-hidden="true" />
+                    <span className="letter-envelope__paper" aria-hidden="true" />
+                    <div className="letter-envelope__content">
+                      <p className="font-serif text-sm italic text-warm-ink/35">
+                        {formatJournalDate(journal.created_at)}
+                      </p>
+                      <p className="mt-5 line-clamp-3 font-serif text-lg font-semibold italic leading-7 text-warm-ink/62">
+                        &quot;{journal.title || journal.content}&quot;
+                      </p>
+                      <div className="mt-8 flex items-end justify-between gap-4">
+                        <span className="text-[0.68rem] font-bold uppercase tracking-[0.28em] text-warm-ink/35">
+                          {emotion ??
+                            (journal.mode === "free_write"
+                              ? "Simpan Jejak"
+                              : "Jurnal")}
+                        </span>
+                        <span className="wax-seal letter-envelope__seal" />
+                      </div>
                     </div>
-                  </div>
-                </button>
-              ))}
+                  </button>
+                );
+              })}
             </div>
           ) : null}
         </section>

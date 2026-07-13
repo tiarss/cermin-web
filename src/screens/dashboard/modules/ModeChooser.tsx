@@ -14,7 +14,7 @@ export function ModeChooser({ onSelectMode }: ModeChooserProps) {
         Hari ini kamu ingin melakukan apa?
       </h1>
 
-      <div className="mt-10 grid gap-5 md:grid-cols-2">
+      <div className="mt-10 grid gap-5 md:grid-cols-3">
         {dashboardModes.map((mode) => {
           const isLocked = "isLocked" in mode && mode.isLocked;
 
@@ -24,7 +24,7 @@ export function ModeChooser({ onSelectMode }: ModeChooserProps) {
               type="button"
               disabled={isLocked}
               onClick={() => onSelectMode(mode.id)}
-              className={`group relative min-h-64 rounded-[1.75rem] border border-warm-border bg-warm-paper/70 p-7 text-center shadow-[0_14px_45px_rgba(58,58,46,0.07)] transition-all ${
+              className={`group relative min-h-64 rounded-[1.75rem] border border-warm-border bg-warm-paper/70 p-6 text-center shadow-[0_14px_45px_rgba(58,58,46,0.07)] transition-all md:p-7 ${
                 isLocked
                   ? "cursor-not-allowed opacity-60"
                   : "hover:-translate-y-1 hover:border-warm-accent/35 hover:bg-warm-paper hover:shadow-[0_22px_60px_rgba(58,58,46,0.12)]"

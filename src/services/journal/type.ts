@@ -1,9 +1,13 @@
 export type CreateJournalRequest = {
   title?: string | null;
   content: string;
+  mode?: JournalMode;
+  dominant_emotion?: JournalEmotion | null;
   is_crisis?: boolean;
   context_data?: string | null;
 };
+
+export type JournalMode = "reflective" | "free_write";
 
 export type JournalEmotion =
   | "Senang"
@@ -13,6 +17,14 @@ export type JournalEmotion =
   | "Tenang"
   | "Lelah"
   | "Harapan"
+  | "Kecewa"
+  | "Malu"
+  | "Bersalah"
+  | "Kesepian"
+  | "Bingung"
+  | "Hampa"
+  | "Stres"
+  | "Syukur"
   | "Lainnya";
 
 export type ReflectionSummary = {
@@ -43,6 +55,8 @@ export type JournalEntry = {
   id: number;
   title?: string | null;
   content: string;
+  mode?: JournalMode;
+  dominant_emotion?: JournalEmotion | null;
   is_crisis: boolean;
   reflection?: JournalReflection | null;
   created_at: string;

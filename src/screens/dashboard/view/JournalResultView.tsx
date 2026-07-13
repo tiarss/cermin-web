@@ -58,6 +58,46 @@ const emotionStyles = {
     soft: "rgba(121, 185, 111, 0.18)",
     position: { left: "48%", top: "74%" },
   },
+  Kecewa: {
+    color: "#8d86a8",
+    soft: "rgba(141, 134, 168, 0.18)",
+    position: { left: "28%", top: "68%" },
+  },
+  Malu: {
+    color: "#d78ca0",
+    soft: "rgba(215, 140, 160, 0.18)",
+    position: { left: "24%", top: "36%" },
+  },
+  Bersalah: {
+    color: "#b88368",
+    soft: "rgba(184, 131, 104, 0.18)",
+    position: { left: "72%", top: "38%" },
+  },
+  Kesepian: {
+    color: "#7297a8",
+    soft: "rgba(114, 151, 168, 0.18)",
+    position: { left: "36%", top: "76%" },
+  },
+  Bingung: {
+    color: "#b0a164",
+    soft: "rgba(176, 161, 100, 0.18)",
+    position: { left: "58%", top: "62%" },
+  },
+  Hampa: {
+    color: "#8f9890",
+    soft: "rgba(143, 152, 144, 0.18)",
+    position: { left: "22%", top: "56%" },
+  },
+  Stres: {
+    color: "#c37b51",
+    soft: "rgba(195, 123, 81, 0.18)",
+    position: { left: "76%", top: "58%" },
+  },
+  Syukur: {
+    color: "#68a77f",
+    soft: "rgba(104, 167, 127, 0.18)",
+    position: { left: "58%", top: "18%" },
+  },
   Lainnya: {
     color: "#a89f8d",
     soft: "rgba(168, 159, 141, 0.18)",
@@ -208,6 +248,9 @@ function EmotionFlower({ emotions }: { emotions: ReflectionEmotionScore[] }) {
 
 function ResultContent({ journal }: { journal: JournalEntry }) {
   const reflection = journal.reflection;
+  const isFreeWrite = journal.mode === "free_write";
+  const displayEmotion =
+    journal.dominant_emotion ?? reflection?.dominant_emotion ?? null;
   const summaries = reflection?.summaries ?? [];
   const emotions = getVisibleEmotions(reflection?.emotion_scores);
 
@@ -215,7 +258,7 @@ function ResultContent({ journal }: { journal: JournalEntry }) {
     <div className="mx-auto w-full max-w-5xl pt-36 md:pt-44">
       <div className="hero-reveal text-center">
         <p className="text-xs font-bold uppercase tracking-[0.5em] text-warm-ink/35">
-          Pantulan saat ini
+          {isFreeWrite ? "Jejak tersimpan" : "Pantulan saat ini"}
         </p>
         <p className="mt-4 font-serif text-2xl italic text-warm-ink/50">
           {formatJournalDate(journal.created_at)}
@@ -235,6 +278,51 @@ function ResultContent({ journal }: { journal: JournalEntry }) {
         </div>
       </section>
 
+      {isFreeWrite ? (
+        <>
+          <section className="open-letter-reveal mt-24 rounded-[2rem] border border-warm-border bg-warm-paper/65 p-8 shadow-[0_26px_80px_rgba(58,58,46,0.12)] md:rounded-[3rem] md:p-14">
+            <div className="flex gap-6">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-warm-border/70 font-serif text-2xl italic text-warm-accent">
+                ◌
+              </span>
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.32em] text-warm-ink/35">
+                  Simpan Jejak
+                </p>
+                <p className="mt-7 font-serif text-3xl font-semibold italic leading-[1.55] text-warm-ink md:text-4xl">
+                  Tulisan ini tersimpan apa adanya di Cerminmu.
+                </p>
+                <p className="mt-5 max-w-2xl leading-7 text-warm-ink/55">
+                  Tidak ada pantulan AI untuk jejak ini. Kamu tetap bisa
+                  membukanya kembali sebagai bagian dari perjalananmu.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section className="mt-10 rounded-[2rem] border border-warm-border bg-warm-bg/70 px-6 py-5 text-sm leading-6 text-warm-ink/55">
+            <span className="font-bold uppercase tracking-[0.22em] text-warm-ink/35">
+              Rasa yang kamu tandai
+            </span>
+            <span className="ml-3 font-serif text-xl font-semibold italic text-warm-ink/70">
+              {displayEmotion ?? "Belum ditandai"}
+            </span>
+          </section>
+
+          <div className="mt-10 text-center">
+            <p className="text-xs font-bold uppercase tracking-[0.4em] text-warm-ink/30">
+              Jejak ini telah tersimpan dengan aman dalam cerminmu.
+            </p>
+            <Link
+              href="/dashboard/journals"
+              className="mt-7 inline-flex min-h-14 items-center justify-center rounded-full bg-warm-ink px-10 text-xs font-bold uppercase tracking-[0.2em] text-warm-bg shadow-[0_18px_45px_rgba(58,58,46,0.2)] transition-all hover:-translate-y-0.5 hover:bg-warm-accent"
+            >
+              Lihat riwayat jurnal
+            </Link>
+          </div>
+        </>
+      ) : (
+        <>
       <section className="open-letter-reveal mt-24 rounded-[2rem] border border-warm-border bg-warm-paper/65 p-8 shadow-[0_26px_80px_rgba(58,58,46,0.12)] md:rounded-[3rem] md:p-14">
         <div className="flex gap-6">
           <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-warm-border/70 font-serif text-2xl italic text-warm-accent">
@@ -323,6 +411,8 @@ function ResultContent({ journal }: { journal: JournalEntry }) {
           Lihat riwayat jurnal
         </Link>
       </div>
+        </>
+      )}
     </div>
   );
 }
