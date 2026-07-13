@@ -165,8 +165,11 @@ type PageProps = {
 
 export default async function Page({ searchParams }: PageProps) {
   const params = await searchParams;
+  const mode = params.mode;
+  const initialMode =
+    mode === "mirror" || mode === "free_write" ? mode : null;
 
-  return <DashboardView initialMode={params.mode === "mirror" ? "mirror" : null} />;
+  return <DashboardView initialMode={initialMode} />;
 }
 ```
 
@@ -201,6 +204,16 @@ export { HomeView } from "./view/HomeView";
 ```
 
 Hook feature-specific boleh ditambahkan di `src/screens/<feature>/hooks` jika logic client-side mulai kompleks dan hanya dipakai oleh screen tersebut.
+
+### Catatan Dashboard dan Jurnal
+
+Dashboard memakai `src/screens/dashboard/constants.ts` sebagai sumber pilihan mode lokal:
+
+- `mirror` untuk mode reflektif `Cerminkan`; payload API mengirim `mode: "reflective"` dan backend menghasilkan pantulan AI.
+- `free_write` untuk mode `Simpan Jejak`; payload API mengirim `mode: "free_write"` dan wajib membawa `dominant_emotion` pilihan pengguna. Detail jurnal mode ini tidak menampilkan panel pantulan AI.
+- `release` untuk `Lepaskan`; mode ini masih terkunci dan tidak mengirim payload karena filosofinya tidak menyimpan jurnal.
+
+`src/app/dashboard/page.tsx` hanya membaca `searchParams.mode` dan meneruskan `initialMode` ke `DashboardView`. Mapping mode UI ke payload API tetap berada di `JournalComposer`, bukan di route.
 
 ## Aturan `src/components`
 
@@ -280,6 +293,8 @@ Aturan service:
 - Service feature memakai `services/api/client.ts`, bukan memanggil `fetch` mentah berulang-ulang.
 - Query hook client berada di `*.query.ts` dan diawali `"use client"`.
 - Jangan taruh state UI di service.
+- Untuk feature jurnal, `type.ts` harus sinkron dengan `services/docs/openapi.json`, termasuk `JournalMode`, daftar `JournalEmotion`, field `mode`, dan field top-level `dominant_emotion`.
+- Mode jurnal `reflective` tidak membutuhkan emosi manual, sedangkan `free_write` membutuhkan `dominant_emotion` dari pengguna.
 
 ## Query Provider
 
