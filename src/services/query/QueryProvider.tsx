@@ -21,6 +21,15 @@ type ToastMeta = {
   toast?: boolean;
 };
 
+function isUnauthorizedError(error: unknown) {
+  return (
+    typeof error === "object" &&
+    error !== null &&
+    "statusCode" in error &&
+    (error as { statusCode?: unknown }).statusCode === 401
+  );
+}
+
 function getErrorMessage(error: unknown, fallback = "Terjadi kesalahan.") {
   if (error instanceof Error && error.message) {
     return error.message;
@@ -90,7 +99,7 @@ export function QueryProvider({ children }: QueryProviderProps) {
           onError: (error, query) => {
             const meta = getToastMeta(query.meta);
 
-            if (meta.toast === false) {
+            if (meta.toast === false || isUnauthorizedError(error)) {
               return;
             }
 

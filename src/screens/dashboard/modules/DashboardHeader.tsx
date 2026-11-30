@@ -32,7 +32,7 @@ export function DashboardHeader({
     try {
       await logout();
     } finally {
-      router.replace("/login");
+      window.location.replace("/login");
     }
   }
 
@@ -45,7 +45,7 @@ export function DashboardHeader({
 
     try {
       await deleteCurrentUserAccount();
-      router.replace("/login");
+      window.location.replace("/login");
     } catch (error) {
       const message =
         error instanceof Error

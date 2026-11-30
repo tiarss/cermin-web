@@ -38,7 +38,7 @@ export async function updateCurrentUserProfile(payload: UpdateProfileRequest) {
 
 export async function deleteCurrentUserAccount() {
   await apiClient.delete(API_ENDPOINT.users.me);
-  clearApiAccessToken();
+  await logout();
 }
 
 export function startOAuth(provider: AuthProvider) {

@@ -1,22 +1,39 @@
 "use client";
 
-import { useEffect } from "react";
-import { useRouter } from "next/navigation";
-import { useSessionCheckQuery } from "@/services/auth";
+import { useEffect, useRef } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { logout, useSessionCheckQuery } from "@/services/auth";
 
 type SessionGateProps = {
   children: React.ReactNode;
 };
 
 export function SessionGate({ children }: SessionGateProps) {
-  const router = useRouter();
+  const queryClient = useQueryClient();
   const sessionCheckQuery = useSessionCheckQuery();
+  const isRedirectingRef = useRef(false);
 
   useEffect(() => {
-    if (sessionCheckQuery.error?.statusCode === 401) {
-      router.replace("/login");
+    if (
+      sessionCheckQuery.error?.statusCode !== 401 ||
+      isRedirectingRef.current
+    ) {
+      return;
     }
-  }, [router, sessionCheckQuery.error?.statusCode]);
+
+    isRedirectingRef.current = true;
+
+    void (async () => {
+      try {
+        await logout();
+      } catch {
+        // Proceed to login even if cookie cleanup fails.
+      } finally {
+        queryClient.removeQueries({ queryKey: ["auth", "session"] });
+        window.location.replace("/login");
+      }
+    })();
+  }, [queryClient, sessionCheckQuery.error?.statusCode]);
 
   if (sessionCheckQuery.error?.statusCode === 401) {
     return (
