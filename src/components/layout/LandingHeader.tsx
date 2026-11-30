@@ -17,11 +17,11 @@ export function LandingHeader({
   navItems,
 }: LandingHeaderProps) {
   return (
-    <header className="fixed left-0 top-0 z-50 w-full px-4 pt-4 sm:px-6 md:px-8 md:pt-6">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full border border-warm-border bg-warm-bg/85 px-3 py-3 shadow-[0_18px_60px_rgba(58,58,46,0.08)] backdrop-blur-xl sm:px-4 md:px-5">
+    <header className="pointer-events-none fixed left-0 top-0 z-50 w-full bg-gradient-to-b from-warm-bg via-warm-bg/85 to-transparent px-4 pb-3 pt-4 sm:px-6 md:px-8 md:pt-6">
+      <div className="pointer-events-auto mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full border border-warm-border bg-warm-bg/90 px-3 py-2.5 shadow-[0_18px_60px_rgba(58,58,46,0.08)] backdrop-blur-xl sm:px-4 md:px-5">
         <Link
           href="#beranda"
-          className="flex items-center gap-3 text-warm-ink transition-colors hover:text-warm-accent"
+          className="flex min-h-11 items-center gap-3 text-warm-ink transition-colors hover:text-warm-accent"
           aria-label="Cermin beranda"
         >
           <span className="flex size-10 items-center justify-center rounded-full bg-warm-ink font-serif text-xl font-semibold italic text-warm-bg">

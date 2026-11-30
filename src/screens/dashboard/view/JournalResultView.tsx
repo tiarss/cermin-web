@@ -181,7 +181,7 @@ function EmotionFlower({ emotions }: { emotions: ReflectionEmotionScore[] }) {
         </div>
       )}
 
-      <div className="mt-6 flex flex-wrap justify-center gap-2">
+      <div className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2">
         {emotions.length ? (
           emotions.map((emotion) => {
             const style = emotionStyles[emotion.label];
@@ -189,59 +189,26 @@ function EmotionFlower({ emotions }: { emotions: ReflectionEmotionScore[] }) {
             return (
               <span
                 key={emotion.label}
-                className="inline-flex items-center gap-2 rounded-full border border-warm-border bg-warm-bg/70 px-3 py-2 text-xs font-bold uppercase tracking-[0.12em] text-warm-ink/55"
+                className="inline-flex items-baseline gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-warm-ink/70"
               >
                 <span
-                  className="size-2.5 rounded-full"
+                  className="size-2 self-center rounded-full"
                   style={{ backgroundColor: style.color }}
                   aria-hidden="true"
                 />
                 {emotion.label}
-                <span className="font-serif text-base font-semibold italic tracking-normal text-warm-ink/70">
+                <span className="font-serif text-base font-normal italic tracking-normal text-warm-ink/85">
                   {Math.round(emotion.percentage)}%
                 </span>
               </span>
             );
           })
         ) : (
-          <>
-            <span
-              className="inline-flex items-center rounded-full border border-warm-border bg-warm-bg/70 px-3 py-2 text-xs font-bold uppercase tracking-[0.12em] text-warm-ink/45"
-            >
-              Emosi
-            </span>
-            <span
-              className="inline-flex items-center rounded-full border border-warm-border bg-warm-bg/70 px-3 py-2 font-serif text-base font-semibold italic text-warm-ink/55"
-            >
-              -
-            </span>
-          </>
+          <span className="font-serif text-base italic text-warm-ink/60">
+            Belum ada penanda emosi
+          </span>
         )}
       </div>
-
-      {emotions.length > 1 ? (
-        <div className="mt-4 w-full max-w-xs space-y-2">
-          {emotions.map((emotion) => {
-            const style = emotionStyles[emotion.label];
-
-            return (
-              <div
-                key={`${emotion.label}-bar`}
-                className="h-2 overflow-hidden rounded-full bg-warm-border/55"
-              >
-                <div
-                  className="h-full rounded-full"
-                  style={{
-                    width: `${Math.min(emotion.percentage, 100)}%`,
-                    backgroundColor: style.color,
-                  }}
-                  aria-hidden="true"
-                />
-              </div>
-            );
-          })}
-        </div>
-      ) : null}
     </div>
   );
 }
@@ -255,23 +222,32 @@ function ResultContent({ journal }: { journal: JournalEntry }) {
   const emotions = getVisibleEmotions(reflection?.emotion_scores);
 
   return (
-    <div className="mx-auto w-full max-w-5xl pt-36 md:pt-44">
+    <div className="mx-auto w-full max-w-4xl pt-32 md:pt-40">
+      <div className="mb-8 flex justify-center md:justify-start">
+        <Link
+          href="/dashboard/journals"
+          className="inline-flex min-h-10 items-center text-xs font-semibold uppercase tracking-[0.2em] text-warm-ink/60 transition-colors hover:text-warm-ink focus:outline-none focus:ring-2 focus:ring-warm-accent focus:ring-offset-4 focus:ring-offset-warm-bg"
+        >
+          ← Perjalanan
+        </Link>
+      </div>
+
       <div className="hero-reveal text-center">
-        <p className="text-xs font-bold uppercase tracking-[0.5em] text-warm-ink/35">
+        <p className="text-xs font-semibold uppercase tracking-[0.34em] text-warm-accent/80">
           {isFreeWrite ? "Jejak tersimpan" : "Pantulan saat ini"}
         </p>
-        <p className="mt-4 font-serif text-2xl italic text-warm-ink/50">
+        <p className="mt-3 font-serif text-2xl italic text-warm-ink/75">
           {formatJournalDate(journal.created_at)}
         </p>
       </div>
 
-      <section className="open-letter-reveal mt-20 md:mt-24">
-        <div className="journal-lined-paper py-8 pl-16 pr-7 md:px-14 md:py-12">
+      <section className="open-letter-reveal mt-12 md:mt-16">
+        <div className="journal-lined-paper py-8 pl-16 pr-7 md:py-11 md:pl-20 md:pr-14">
           <div className="relative z-10">
-            <p className="text-xs font-bold uppercase tracking-[0.32em] text-warm-ink/35">
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-warm-accent/80">
               Tulisanmu
             </p>
-            <p className="mt-8 whitespace-pre-wrap font-serif text-2xl font-semibold italic leading-[1.72] text-warm-ink/75 md:text-3xl">
+            <p className="mt-6 whitespace-pre-wrap font-serif text-xl font-normal italic leading-[2.35rem] text-warm-ink/90 md:text-[1.45rem]">
               {journal.content || "Belum ada tulisan yang tersimpan."}
             </p>
           </div>
@@ -280,42 +256,35 @@ function ResultContent({ journal }: { journal: JournalEntry }) {
 
       {isFreeWrite ? (
         <>
-          <section className="open-letter-reveal mt-24 rounded-[2rem] border border-warm-border bg-warm-paper/65 p-8 shadow-[0_26px_80px_rgba(58,58,46,0.12)] md:rounded-[3rem] md:p-14">
-            <div className="flex gap-6">
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-warm-border/70 font-serif text-2xl italic text-warm-accent">
-                ◌
-              </span>
-              <div>
-                <p className="text-xs font-bold uppercase tracking-[0.32em] text-warm-ink/35">
-                  Simpan Jejak
-                </p>
-                <p className="mt-7 font-serif text-3xl font-semibold italic leading-[1.55] text-warm-ink md:text-4xl">
-                  Tulisan ini tersimpan apa adanya di Cerminmu.
-                </p>
-                <p className="mt-5 max-w-2xl leading-7 text-warm-ink/55">
-                  Tidak ada pantulan AI untuk jejak ini. Kamu tetap bisa
-                  membukanya kembali sebagai bagian dari perjalananmu.
-                </p>
-              </div>
-            </div>
+          <section className="open-letter-reveal mt-12 rounded-[2rem] border border-warm-border bg-warm-paper/75 p-8 shadow-[0_22px_64px_rgba(58,58,46,0.09)] md:mt-16 md:rounded-[2.5rem] md:p-12">
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-warm-accent/80">
+              Simpan Jejak
+            </p>
+            <p className="mt-5 font-serif text-3xl font-semibold italic leading-[1.5] text-warm-ink md:text-4xl">
+              Tulisan ini tersimpan apa adanya di Cerminmu.
+            </p>
+            <p className="mt-4 max-w-2xl leading-7 text-warm-ink/70">
+              Tidak ada pantulan AI untuk jejak ini. Kamu tetap bisa membukanya
+              kembali kapan saja sebagai bagian dari perjalananmu.
+            </p>
           </section>
 
-          <section className="mt-10 rounded-[2rem] border border-warm-border bg-warm-bg/70 px-6 py-5 text-sm leading-6 text-warm-ink/55">
-            <span className="font-bold uppercase tracking-[0.22em] text-warm-ink/35">
+          <section className="mt-8 rounded-[1.75rem] border border-warm-border bg-warm-bg/80 px-6 py-5 text-sm leading-6 text-warm-ink/70">
+            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-warm-accent/80">
               Rasa yang kamu tandai
             </span>
-            <span className="ml-3 font-serif text-xl font-semibold italic text-warm-ink/70">
+            <span className="ml-3 font-serif text-xl font-semibold italic text-warm-ink">
               {displayEmotion ?? "Belum ditandai"}
             </span>
           </section>
 
-          <div className="mt-10 text-center">
-            <p className="text-xs font-bold uppercase tracking-[0.4em] text-warm-ink/30">
+          <div className="mt-12 text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-warm-ink/55">
               Jejak ini telah tersimpan dengan aman dalam cerminmu.
             </p>
             <Link
               href="/dashboard/journals"
-              className="mt-7 inline-flex min-h-14 items-center justify-center rounded-full bg-warm-ink px-10 text-xs font-bold uppercase tracking-[0.2em] text-warm-bg shadow-[0_18px_45px_rgba(58,58,46,0.2)] transition-all hover:-translate-y-0.5 hover:bg-warm-accent"
+              className="mt-6 inline-flex min-h-14 items-center justify-center rounded-full bg-warm-ink px-10 text-xs font-bold uppercase tracking-[0.2em] text-warm-bg shadow-[0_18px_45px_rgba(58,58,46,0.18)] transition-all hover:-translate-y-0.5 hover:bg-warm-accent"
             >
               Lihat riwayat jurnal
             </Link>
@@ -323,94 +292,82 @@ function ResultContent({ journal }: { journal: JournalEntry }) {
         </>
       ) : (
         <>
-      <section className="open-letter-reveal mt-24 rounded-[2rem] border border-warm-border bg-warm-paper/65 p-8 shadow-[0_26px_80px_rgba(58,58,46,0.12)] md:rounded-[3rem] md:p-14">
-        <div className="flex gap-6">
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-warm-border/70 font-serif text-2xl italic text-warm-accent">
-            ”
-          </span>
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[0.32em] text-warm-ink/35">
+          <section className="open-letter-reveal mt-12 rounded-[2rem] border border-warm-border bg-warm-paper/75 p-8 shadow-[0_22px_64px_rgba(58,58,46,0.09)] md:mt-16 md:rounded-[2.5rem] md:p-12">
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-warm-accent/80">
               Pantulan untukmu
             </p>
-            <p className="mt-7 font-serif text-3xl font-semibold italic leading-[1.55] text-warm-ink md:text-4xl">
+            <p className="mt-5 font-serif text-2xl font-medium italic leading-[1.6] text-warm-ink md:text-[2rem]">
               “{reflection?.validation ?? "Cermin sudah menyimpan ceritamu."}”
             </p>
-          </div>
-        </div>
-      </section>
+          </section>
 
-      <div className="mt-16 grid gap-10 md:grid-cols-2">
-        <section className="min-h-96 rounded-[2rem] border border-warm-border bg-warm-paper/55 p-8 shadow-[0_18px_55px_rgba(58,58,46,0.08)] md:rounded-[3rem] md:p-12">
-          <div className="flex gap-5">
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-warm-border/70 text-xl text-warm-accent">
-              ≡
-            </span>
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.32em] text-warm-ink/35">
+          <div className="mt-10 grid gap-8 md:mt-12 md:grid-cols-2">
+            <section className="rounded-[2rem] border border-warm-border bg-warm-paper/65 p-8 shadow-[0_16px_48px_rgba(58,58,46,0.07)] md:rounded-[2.5rem] md:p-10">
+              <p className="text-xs font-semibold uppercase tracking-[0.28em] text-warm-accent/80">
                 Benang merah pikiranmu
               </p>
               {summaries.length ? (
-                <ul className="mt-7 space-y-6 text-base font-semibold leading-7 text-warm-ink/70">
+                <ul className="mt-6 space-y-4 text-base leading-7 text-warm-ink/80">
                   {summaries.map((summary) => (
-                    <li key={`${summary.position}-${summary.summary_text}`}>
-                      • {summary.summary_text}
+                    <li
+                      key={`${summary.position}-${summary.summary_text}`}
+                      className="flex gap-3"
+                    >
+                      <span
+                        className="mt-0.5 shrink-0 font-serif text-warm-accent/70"
+                        aria-hidden="true"
+                      >
+                        —
+                      </span>
+                      <span>{summary.summary_text}</span>
                     </li>
                   ))}
                 </ul>
               ) : (
-                <p className="mt-7 text-base leading-7 text-warm-ink/60">
+                <p className="mt-6 text-base leading-7 text-warm-ink/65">
                   Belum ada intisari yang tersedia dari pantulan ini.
                 </p>
               )}
-            </div>
+            </section>
+
+            <section className="rounded-[2rem] border border-warm-border bg-warm-paper/65 p-8 text-center shadow-[0_16px_48px_rgba(58,58,46,0.07)] md:rounded-[2.5rem] md:p-10">
+              <p className="text-xs font-semibold uppercase tracking-[0.28em] text-warm-accent/80">
+                Rasa yang hadir
+              </p>
+              <EmotionFlower emotions={emotions} />
+            </section>
           </div>
-        </section>
 
-        <section className="min-h-96 rounded-[2rem] border border-warm-border bg-warm-paper/55 p-8 text-center shadow-[0_18px_55px_rgba(58,58,46,0.08)] md:rounded-[3rem] md:p-12">
-          <p className="text-xs font-bold uppercase tracking-[0.32em] text-warm-ink/35">
-            Rasa yang hadir
-          </p>
-          <EmotionFlower emotions={emotions} />
-        </section>
-      </div>
-
-      <section className="mt-16 rounded-[2rem] bg-warm-accent px-8 py-10 text-warm-bg shadow-[0_22px_70px_rgba(58,58,46,0.22)] md:rounded-[3rem] md:px-14 md:py-14">
-        <div className="flex gap-6">
-          <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-warm-bg/15 text-2xl">
-            ⊙
-          </span>
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[0.32em] text-warm-bg/55">
+          <section className="mt-10 rounded-[2rem] bg-warm-accent px-8 py-10 text-warm-bg shadow-[0_22px_64px_rgba(58,58,46,0.2)] md:mt-12 md:rounded-[2.5rem] md:px-12 md:py-12">
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-warm-bg/75">
               Pertanyaan untuk bercermin
             </p>
-            <p className="mt-6 font-serif text-3xl font-semibold italic leading-[1.4] text-warm-bg md:text-4xl">
+            <p className="mt-5 font-serif text-2xl font-medium italic leading-[1.5] text-warm-bg md:text-[2rem]">
               “
               {reflection?.growth_prompt ??
                 "Apa satu hal kecil yang bisa kamu rawat dari perasaan ini hari ini?"}
               ”
             </p>
+          </section>
+
+          <section className="mx-auto mt-12 max-w-3xl rounded-2xl border border-warm-border bg-warm-bg/80 px-6 py-4 text-center font-serif text-sm italic leading-6 text-warm-ink/60">
+            Pantulan ini dihasilkan oleh kecerdasan buatan (AI) berdasarkan
+            ceritamu. Mungkin saja terdapat ketidakakuratan atau perbedaan
+            interpretasi emosi. Cermin ini bukanlah pengganti dari bantuan
+            profesional atau psikologis.
+          </section>
+
+          <div className="mt-10 text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-warm-ink/55">
+              Jejak ini telah tersimpan dengan aman dalam cerminmu.
+            </p>
+            <Link
+              href="/dashboard/journals"
+              className="mt-6 inline-flex min-h-14 items-center justify-center rounded-full bg-warm-ink px-10 text-xs font-bold uppercase tracking-[0.2em] text-warm-bg shadow-[0_18px_45px_rgba(58,58,46,0.18)] transition-all hover:-translate-y-0.5 hover:bg-warm-accent"
+            >
+              Lihat riwayat jurnal
+            </Link>
           </div>
-        </div>
-      </section>
-
-      <section className="mx-auto mt-20 max-w-4xl rounded-2xl border border-warm-border bg-warm-bg/70 px-6 py-5 text-sm font-serif italic leading-6 text-warm-ink/45">
-        Respon ini dihasilkan oleh kecerdasan buatan (AI) berdasarkan masukan
-        Anda. Mungkin saja terdapat ketidakakuratan atau perbedaan interpretasi
-        emosi. Cermin ini bukanlah pengganti dari bantuan profesional atau
-        psikologis.
-      </section>
-
-      <div className="mt-10 text-center">
-        <p className="text-xs font-bold uppercase tracking-[0.4em] text-warm-ink/30">
-          Jejak ini telah tersimpan dengan aman dalam cerminmu.
-        </p>
-        <Link
-          href="/dashboard/journals"
-          className="mt-7 inline-flex min-h-14 items-center justify-center rounded-full bg-warm-ink px-10 text-xs font-bold uppercase tracking-[0.2em] text-warm-bg shadow-[0_18px_45px_rgba(58,58,46,0.2)] transition-all hover:-translate-y-0.5 hover:bg-warm-accent"
-        >
-          Lihat riwayat jurnal
-        </Link>
-      </div>
         </>
       )}
     </div>
@@ -423,7 +380,7 @@ export function JournalResultView({ journalId }: JournalResultViewProps) {
 
   return (
     <SessionGate>
-      <main className="min-h-screen bg-warm-bg px-5 pb-28 text-warm-ink sm:px-6 md:px-8">
+      <main className="min-h-screen bg-warm-bg px-5 pb-32 text-warm-ink sm:px-6 md:px-8 md:pb-24">
         <DashboardHeader
           onWriteJournal={() => router.push("/dashboard?mode=mirror")}
         />

@@ -66,28 +66,28 @@ export function JournalListView() {
 
   return (
     <SessionGate>
-      <main className="min-h-screen bg-warm-bg px-5 pb-24 text-warm-ink sm:px-6 md:px-8">
+      <main className="min-h-screen bg-warm-bg px-5 pb-32 text-warm-ink sm:px-6 md:px-8 md:pb-24">
         <DashboardHeader activeItem="journals" />
 
-        <section className="mx-auto w-full max-w-5xl pt-36 md:pt-44">
+        <section className="mx-auto w-full max-w-5xl pt-32 md:pt-40">
           <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
             <div>
               <h1 className="font-serif text-5xl font-semibold leading-tight md:text-6xl">
                 Perjalanan
               </h1>
-              <p className="mt-3 font-serif text-lg italic text-warm-ink/45">
+              <p className="mt-3 font-serif text-lg italic text-warm-ink/65">
                 Kenangan yang tersimpan dalam sepucuk surat...
               </p>
             </div>
 
             {journals.length ? (
-              <label className="flex min-h-12 w-full items-center gap-3 rounded-2xl border border-warm-border bg-warm-paper/50 px-4 text-warm-ink/45 shadow-[0_10px_28px_rgba(58,58,46,0.08)] transition-all focus-within:border-warm-accent/40 focus-within:bg-warm-paper md:max-w-xs">
+              <label className="flex min-h-12 w-full items-center gap-3 rounded-2xl border border-warm-border bg-warm-paper/65 px-4 text-warm-ink/60 shadow-[0_10px_28px_rgba(58,58,46,0.06)] transition-all focus-within:border-warm-accent/50 focus-within:bg-warm-paper md:max-w-xs">
                 <Search className="size-4 shrink-0" aria-hidden="true" />
                 <input
                   value={searchTerm}
                   onChange={(event) => setSearchTerm(event.target.value)}
                   placeholder="Cari dalam surat..."
-                  className="min-w-0 flex-1 bg-transparent text-sm text-warm-ink outline-none placeholder:text-warm-ink/45"
+                  className="min-w-0 flex-1 bg-transparent py-2 text-sm text-warm-ink outline-none placeholder:text-warm-ink/55"
                 />
               </label>
             ) : null}
@@ -168,14 +168,14 @@ export function JournalListView() {
                     <span className="letter-envelope__flap" aria-hidden="true" />
                     <span className="letter-envelope__paper" aria-hidden="true" />
                     <div className="letter-envelope__content">
-                      <p className="font-serif text-sm italic text-warm-ink/35">
+                      <p className="font-serif text-sm italic text-warm-ink/60">
                         {formatJournalDate(journal.created_at)}
                       </p>
-                      <p className="mt-5 line-clamp-3 font-serif text-lg font-semibold italic leading-7 text-warm-ink/62">
+                      <p className="mt-4 line-clamp-3 font-serif text-lg font-medium italic leading-7 text-warm-ink/85">
                         &quot;{journal.title || journal.content}&quot;
                       </p>
-                      <div className="mt-8 flex items-end justify-between gap-4">
-                        <span className="text-[0.68rem] font-bold uppercase tracking-[0.28em] text-warm-ink/35">
+                      <div className="mt-6 flex items-end justify-between gap-4">
+                        <span className="text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-warm-accent/80">
                           {emotion ??
                             (journal.mode === "free_write"
                               ? "Simpan Jejak"

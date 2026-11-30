@@ -24,20 +24,20 @@ export function ModeChooser({ onSelectMode }: ModeChooserProps) {
               type="button"
               disabled={isLocked}
               onClick={() => onSelectMode(mode.id)}
-              className={`group relative min-h-64 rounded-[1.75rem] border border-warm-border bg-warm-paper/70 p-6 text-center shadow-[0_14px_45px_rgba(58,58,46,0.07)] transition-all md:p-7 ${
+              className={`group relative flex min-h-64 flex-col items-center justify-start rounded-[1.75rem] border border-warm-border bg-warm-paper/70 px-6 pb-7 pt-12 text-center shadow-[0_14px_45px_rgba(58,58,46,0.07)] transition-all md:px-7 md:pb-8 md:pt-14 ${
                 isLocked
-                  ? "cursor-not-allowed opacity-60"
+                  ? "cursor-not-allowed opacity-65"
                   : "hover:-translate-y-1 hover:border-warm-accent/35 hover:bg-warm-paper hover:shadow-[0_22px_60px_rgba(58,58,46,0.12)]"
               }`}
             >
               {isLocked ? (
-                <span className="absolute right-5 top-5 inline-flex items-center gap-1.5 rounded-full border border-warm-border bg-warm-bg/80 px-3 py-1.5 text-[0.65rem] font-bold uppercase tracking-[0.16em] text-warm-ink/50">
+                <span className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-warm-border bg-warm-bg/90 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-warm-ink/60">
                   <Lock className="size-3" aria-hidden="true" />
                   Segera hadir
                 </span>
               ) : null}
               <span
-                className={`mx-auto flex size-16 items-center justify-center rounded-full bg-warm-border/60 text-3xl text-warm-accent transition-colors ${
+                className={`mx-auto flex size-16 shrink-0 items-center justify-center rounded-full bg-warm-border/60 text-3xl text-warm-accent transition-colors ${
                   isLocked ? "" : "group-hover:bg-warm-accent group-hover:text-warm-bg"
                 }`}
               >
@@ -46,7 +46,7 @@ export function ModeChooser({ onSelectMode }: ModeChooserProps) {
               <span className="mt-6 block font-serif text-2xl font-semibold italic text-warm-ink">
                 {mode.label}
               </span>
-              <span className="mx-auto mt-4 block max-w-[17rem] text-sm leading-7 text-warm-ink/60">
+              <span className="mx-auto mt-3.5 block max-w-[17rem] text-sm leading-7 text-warm-ink/70">
                 {mode.description}
               </span>
             </button>

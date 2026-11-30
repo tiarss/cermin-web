@@ -37,7 +37,7 @@
   }
 
   body {
-    @apply bg-warm-bg text-warm-ink font-sans transition-all duration-700 ease-in-out selection:bg-warm-accent/20;
+    @apply bg-warm-bg text-warm-ink font-sans transition-colors duration-300 ease-in-out selection:bg-warm-accent/20;
   }
 }
 
@@ -74,18 +74,18 @@
   }
 
   .journal-lined-paper {
-    @apply relative overflow-hidden rounded-[2rem] border border-warm-border bg-warm-paper/75 shadow-[0_24px_70px_rgba(58,58,46,0.1)] md:rounded-[3rem];
+    @apply relative overflow-hidden rounded-[2rem] border border-warm-border bg-warm-paper/80 shadow-[0_24px_70px_rgba(58,58,46,0.09)] md:rounded-[2.5rem];
     background-image:
-      linear-gradient(90deg, transparent 0, transparent 3.1rem, rgba(216, 108, 91, 0.28) 3.1rem, rgba(216, 108, 91, 0.28) calc(3.1rem + 1px), transparent calc(3.1rem + 1px)),
-      linear-gradient(rgba(226, 226, 218, 0.82) 1px, transparent 1px),
-      linear-gradient(180deg, rgba(255, 255, 255, 0.66), rgba(245, 245, 240, 0.72));
+      linear-gradient(90deg, transparent 0, transparent 3rem, rgba(216, 108, 91, 0.25) 3rem, rgba(216, 108, 91, 0.25) calc(3rem + 1px), transparent calc(3rem + 1px)),
+      linear-gradient(rgba(226, 226, 218, 0.78) 1px, transparent 1px),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.62), rgba(245, 245, 240, 0.75));
     background-position:
       0 0,
-      0 4.35rem,
+      0 1.4rem,
       0 0;
     background-size:
       100% 100%,
-      100% 2.9rem,
+      100% 2.35rem,
       100% 100%;
   }
 
@@ -117,8 +117,9 @@
 
   .letter-envelope {
     --letter-tilt: 0deg;
-    @apply relative block min-h-56 w-full overflow-visible border border-warm-border bg-warm-paper p-0 text-left shadow-[0_20px_48px_rgba(58,58,46,0.14)] outline-none transition-transform duration-300 ease-out;
+    @apply relative block min-h-56 w-full overflow-visible rounded-2xl border border-warm-border bg-warm-paper p-0 text-left shadow-[0_16px_42px_rgba(58,58,46,0.1)] outline-none transition-all duration-500 ease-out focus-visible:ring-2 focus-visible:ring-warm-accent focus-visible:ring-offset-4 focus-visible:ring-offset-warm-bg;
     aspect-ratio: 1.52 / 1;
+    perspective: 900px;
     transform: rotate(var(--letter-tilt)) translateZ(0);
     transform-style: preserve-3d;
   }
@@ -130,13 +131,13 @@
   }
 
   .letter-envelope::before {
-    @apply -right-1 -top-1 size-12 bg-warm-bg shadow-[-8px_8px_16px_rgba(58,58,46,0.08)];
+    @apply -right-1 -top-1 size-10 bg-warm-bg shadow-[-6px_6px_14px_rgba(58,58,46,0.06)];
     clip-path: polygon(0 0, 100% 0, 100% 100%);
   }
 
   .letter-envelope::after {
-    @apply inset-0 border border-white/70;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.48), transparent 26%);
+    @apply inset-0 rounded-2xl border border-white/65;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.45), transparent 28%);
   }
 
   .letter-envelope__back,
@@ -148,86 +149,90 @@
   }
 
   .letter-envelope__back {
-    @apply inset-0 z-0 bg-warm-paper;
+    @apply inset-0 z-0 rounded-2xl bg-warm-paper;
     background:
-      linear-gradient(145deg, transparent calc(50% - 1px), rgba(58, 58, 46, 0.14) 50%, transparent calc(50% + 1px)),
-      linear-gradient(35deg, transparent calc(50% - 1px), rgba(58, 58, 46, 0.12) 50%, transparent calc(50% + 1px)),
-      linear-gradient(180deg, rgba(255, 255, 255, 0.62), rgba(245, 245, 240, 0.9));
+      linear-gradient(148deg, transparent calc(50% - 1px), rgba(58, 58, 46, 0.08) 50%, transparent calc(50% + 1px)),
+      linear-gradient(32deg, transparent calc(50% - 1px), rgba(58, 58, 46, 0.07) 50%, transparent calc(50% + 1px)),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.65), rgba(245, 245, 240, 0.94));
   }
 
   .letter-envelope__side {
-    @apply bottom-0 top-16 z-10 w-[52%] bg-[#f1f1ea]/95;
+    @apply bottom-0 top-14 z-15 w-[52%] bg-[#f2f1ea]/80;
   }
 
   .letter-envelope__side--left {
-    @apply left-0 border-r border-warm-border/70;
+    @apply left-0 rounded-bl-2xl border-r border-warm-border/50;
     clip-path: polygon(0 0, 100% 52%, 0 100%);
   }
 
   .letter-envelope__side--right {
-    @apply right-0 border-l border-warm-border/70;
+    @apply right-0 rounded-br-2xl border-l border-warm-border/50;
     clip-path: polygon(100% 0, 0 52%, 100% 100%);
   }
 
   .letter-envelope__bottom {
-    @apply inset-x-0 bottom-0 z-20 h-[52%] border-t border-warm-border/80 bg-[#f7f6f0];
+    @apply inset-x-0 bottom-0 z-20 h-[50%] rounded-b-2xl border-t border-warm-border/60 bg-[#f7f6f0]/90;
     clip-path: polygon(0 100%, 50% 0, 100% 100%);
   }
 
   .letter-envelope__flap {
-    @apply inset-x-0 top-0 z-40 h-[52%] bg-[#ededdf] shadow-[0_10px_24px_rgba(58,58,46,0.1)] transition-transform duration-300 ease-out;
+    @apply inset-x-0 top-0 z-20 h-[46%] rounded-t-2xl bg-[#ecebe0]/70 transition-all duration-500 ease-out;
     clip-path: polygon(0 0, 100% 0, 50% 100%);
     transform-origin: top center;
   }
 
   .letter-envelope__paper {
-    @apply inset-x-8 bottom-9 top-7 z-5 border border-warm-border/80 bg-warm-bg/90 opacity-0 shadow-[0_12px_30px_rgba(58,58,46,0.12)] transition-all duration-300 ease-out;
-    background-image: linear-gradient(rgba(226, 226, 218, 0.55) 1px, transparent 1px);
-    background-size: 100% 1.65rem;
-    transform: translateY(18px) scale(0.96);
+    @apply inset-x-6 bottom-8 top-4 z-10 rounded-xl border border-warm-border/90 bg-warm-bg/95 opacity-0 shadow-[0_12px_28px_rgba(58,58,46,0.1)] transition-all duration-500 ease-out;
+    background-image: linear-gradient(rgba(226, 226, 218, 0.65) 1px, transparent 1px);
+    background-size: 100% 1.45rem;
+    transform: translateY(14px) scale(0.96);
   }
 
   .letter-envelope__content {
-    @apply relative z-30 flex h-full flex-col justify-between p-8;
+    @apply relative z-30 flex h-full flex-col justify-between p-7;
   }
 
   .letter-envelope__seal {
-    @apply size-10 transition-transform duration-300 ease-out;
+    @apply size-10 transition-transform duration-500 ease-out;
   }
 
   .letter-envelope:hover,
   .letter-envelope:focus-visible {
-    transform: rotate(0deg) translateY(-8px) scale(1.015);
+    box-shadow: 0 24px 56px rgba(58, 58, 46, 0.14);
+    transform: rotate(0deg) translateY(-8px) scale(1.012);
   }
 
   .letter-envelope:hover .letter-envelope__flap,
   .letter-envelope:focus-visible .letter-envelope__flap {
-    transform: perspective(560px) rotateX(62deg) translateY(-2px);
+    opacity: 0.92;
+    transform: perspective(680px) rotateX(148deg);
+    z-index: 5;
   }
 
   .letter-envelope:hover .letter-envelope__paper,
   .letter-envelope:focus-visible .letter-envelope__paper {
     opacity: 1;
-    transform: translateY(-12px) scale(1);
+    transform: translateY(-22px) scale(1);
   }
 
   .letter-envelope:hover .letter-envelope__seal,
   .letter-envelope:focus-visible .letter-envelope__seal {
-    transform: translateY(-2px) scale(0.94) rotate(-8deg);
+    transform: translateY(-2px) scale(0.96) rotate(-8deg);
   }
 
   .letter-envelope[data-opening="true"] {
     pointer-events: none;
-    animation: letter-open-out 430ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: letter-open-out 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   .letter-envelope[data-opening="true"] .letter-envelope__flap {
-    transform: perspective(560px) rotateX(76deg) translateY(-8px);
+    transform: perspective(680px) rotateX(165deg);
+    z-index: 5;
   }
 
   .letter-envelope[data-opening="true"] .letter-envelope__paper {
     opacity: 1;
-    transform: translateY(-34px) scale(1.04);
+    transform: translateY(-40px) scale(1.03);
   }
 
   .open-letter-reveal {
@@ -236,49 +241,47 @@
   }
 
   .emotion-flower {
-    @apply relative size-56;
+    @apply relative size-52;
   }
 
   .emotion-flower__petals {
     @apply absolute inset-0;
-    animation: flower-turn 20s linear infinite;
+    animation: flower-turn 36s linear infinite;
     transform-origin: center;
   }
 
   .emotion-flower__petal {
     --petal-angle: 0deg;
     --petal-color: #f8c85f;
-    --petal-soft: rgba(248, 200, 95, 0.2);
-    --petal-length: 96px;
-    --petal-width: 42px;
+    --petal-soft: rgba(248, 200, 95, 0.18);
+    --petal-length: 88px;
+    --petal-width: 34px;
     --petal-delay: 0s;
-    @apply absolute left-1/2 top-1/2 rounded-full transition-transform duration-300 ease-out;
+    @apply absolute left-1/2 top-1/2 transition-transform duration-500 ease-out;
     background:
-      radial-gradient(ellipse at 36% 20%, rgba(255, 255, 255, 0.46), transparent 28%),
-      linear-gradient(180deg, color-mix(in srgb, var(--petal-color) 82%, white), var(--petal-color));
-    border-radius: 999px 999px 62% 62%;
-    box-shadow:
-      0 16px 30px var(--petal-soft),
-      inset -8px -12px 20px rgba(58, 58, 46, 0.08);
+      radial-gradient(ellipse at 45% 24%, rgba(255, 255, 255, 0.55), transparent 46%),
+      linear-gradient(180deg, color-mix(in srgb, var(--petal-color) 76%, white), color-mix(in srgb, var(--petal-color) 88%, #fbfaf8));
+    border-radius: 50% 50% 48% 48% / 64% 64% 36% 36%;
+    box-shadow: 0 10px 24px var(--petal-soft);
     height: var(--petal-length);
-    opacity: 0.82;
-    transform: translate(-50%, -50%) rotate(var(--petal-angle)) translateY(-54px);
+    opacity: 0.72;
+    transform: translate(-50%, -50%) rotate(var(--petal-angle)) translateY(-48px);
     transform-origin: 50% 50%;
     width: var(--petal-width);
     z-index: 2;
-    animation: flower-petal-breathe 4.8s ease-in-out infinite;
+    animation: flower-petal-breathe 5.6s ease-in-out infinite;
     animation-delay: var(--petal-delay);
   }
 
   .emotion-flower__petal:hover {
-    opacity: 0.92;
-    transform: translate(-50%, -50%) rotate(var(--petal-angle)) translateY(-58px) scale(1.04);
+    opacity: 0.88;
+    transform: translate(-50%, -50%) rotate(var(--petal-angle)) translateY(-52px) scale(1.04);
   }
 
   .emotion-flower__center {
-    @apply absolute left-1/2 top-1/2 z-10 size-16 -translate-x-1/2 -translate-y-1/2 rounded-full shadow-[inset_-8px_-8px_16px_rgba(58,58,46,0.1),0_10px_22px_rgba(58,58,46,0.12)];
+    @apply absolute left-1/2 top-1/2 z-10 size-12 -translate-x-1/2 -translate-y-1/2 rounded-full shadow-[0_8px_20px_rgba(58,58,46,0.1)];
     background:
-      radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.38), transparent 32%),
+      radial-gradient(circle at 36% 32%, rgba(255, 255, 255, 0.45), transparent 40%),
       var(--bubble-color);
   }
 

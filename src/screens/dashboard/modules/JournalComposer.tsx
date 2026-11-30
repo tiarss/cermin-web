@@ -11,8 +11,12 @@ import {
 
 const MIN_CONTENT_LENGTH = 50;
 
+type WritableMode = Extract<DashboardMode, "mirror" | "free_write">;
+
 type JournalComposerProps = {
-  mode: Extract<DashboardMode, "mirror" | "free_write">;
+  mode: WritableMode;
+  onBackToModes?: () => void;
+  onChangeMode?: (mode: WritableMode) => void;
 };
 
 const composerCopy = {
@@ -44,7 +48,11 @@ const composerCopy = {
   }
 >;
 
-export function JournalComposer({ mode }: JournalComposerProps) {
+export function JournalComposer({
+  mode,
+  onBackToModes,
+  onChangeMode,
+}: JournalComposerProps) {
   const router = useRouter();
   const [content, setContent] = useState("");
   const [selectedEmotion, setSelectedEmotion] = useState<JournalEmotion | null>(
@@ -96,17 +104,63 @@ export function JournalComposer({ mode }: JournalComposerProps) {
         isLeaving ? "translate-y-3 opacity-0" : "translate-y-0 opacity-100"
       }`}
     >
-      <div className="text-center">
-        <p className="text-xs font-bold uppercase tracking-[0.5em] text-warm-ink/35">
-          {copy.eyebrow}
-        </p>
-        <h1 className="mt-5 font-serif text-3xl font-semibold italic leading-tight text-warm-ink/55 md:text-4xl">
+      <div className="mx-auto w-full max-w-3xl text-center">
+        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-semibold uppercase tracking-[0.22em]">
+          {onBackToModes ? (
+            <button
+              type="button"
+              onClick={onBackToModes}
+              className="text-warm-ink/55 transition-colors hover:text-warm-ink focus:outline-none focus:ring-2 focus:ring-warm-accent focus:ring-offset-4 focus:ring-offset-warm-bg"
+            >
+              ← Pilihan mode
+            </button>
+          ) : null}
+
+          {onChangeMode ? (
+            <div
+              role="tablist"
+              aria-label="Mode menulis"
+              className="inline-flex items-center gap-5"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={!isFreeWrite}
+                onClick={() => onChangeMode("mirror")}
+                className={`border-b pb-1 transition-colors focus:outline-none focus:ring-2 focus:ring-warm-accent focus:ring-offset-4 focus:ring-offset-warm-bg ${
+                  !isFreeWrite
+                    ? "border-warm-ink text-warm-ink"
+                    : "border-transparent text-warm-ink/50 hover:text-warm-ink/80"
+                }`}
+              >
+                Cerminkan
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={isFreeWrite}
+                onClick={() => onChangeMode("free_write")}
+                className={`border-b pb-1 transition-colors focus:outline-none focus:ring-2 focus:ring-warm-accent focus:ring-offset-4 focus:ring-offset-warm-bg ${
+                  isFreeWrite
+                    ? "border-warm-ink text-warm-ink"
+                    : "border-transparent text-warm-ink/50 hover:text-warm-ink/80"
+                }`}
+              >
+                Simpan Jejak
+              </button>
+            </div>
+          ) : (
+            <p className="text-warm-accent/80">{copy.eyebrow}</p>
+          )}
+        </div>
+
+        <h1 className="mt-5 font-serif text-3xl font-semibold italic leading-tight text-warm-ink/90 md:text-4xl">
           {copy.title}
         </h1>
       </div>
 
       <form
-        className="mx-auto mt-11 w-full max-w-3xl rounded-[2rem] border border-warm-border bg-warm-paper/55 p-7 shadow-[0_22px_70px_rgba(58,58,46,0.1)] transition-all duration-500 md:rounded-[2.5rem] md:p-10"
+        className="mx-auto mt-9 w-full max-w-3xl rounded-[2rem] border border-warm-border bg-warm-paper/70 p-7 shadow-[0_22px_70px_rgba(58,58,46,0.09)] transition-all duration-500 md:rounded-[2.5rem] md:p-10"
         onSubmit={handleSubmit}
         noValidate
       >
@@ -116,16 +170,16 @@ export function JournalComposer({ mode }: JournalComposerProps) {
           onChange={(event) => setContent(event.target.value)}
           placeholder="Hari ini aku merasa..."
           value={content}
-          className="min-h-[18rem] w-full resize-none bg-transparent font-serif text-2xl font-semibold italic leading-[1.45] text-warm-ink outline-none placeholder:text-warm-ink/25 md:min-h-[22rem] md:text-3xl"
+          className="min-h-[16rem] w-full resize-none bg-transparent font-serif text-xl font-normal italic leading-[1.75] text-warm-ink outline-none placeholder:text-warm-ink/40 md:min-h-[19rem] md:text-2xl"
           aria-label="Isi jurnal"
         />
 
         {isFreeWrite ? (
-          <fieldset className="mb-7 border-t border-warm-border pt-6">
-            <legend className="text-xs font-bold uppercase tracking-[0.28em] text-warm-ink/30">
+          <fieldset className="mb-6 border-t border-warm-border pt-5">
+            <legend className="text-xs font-semibold uppercase tracking-[0.22em] text-warm-accent">
               Rasa yang paling dekat
             </legend>
-            <div className="mt-4 flex flex-wrap gap-2">
+            <div className="mt-3.5 flex flex-wrap gap-2">
               {journalEmotionOptions.map((emotion) => {
                 const isSelected = selectedEmotion === emotion;
 
@@ -134,10 +188,10 @@ export function JournalComposer({ mode }: JournalComposerProps) {
                     key={emotion}
                     type="button"
                     onClick={() => setSelectedEmotion(emotion)}
-                    className={`min-h-10 rounded-full border px-4 text-sm font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-warm-accent focus:ring-offset-2 focus:ring-offset-warm-paper ${
+                    className={`min-h-10 rounded-full border px-3.5 py-2 text-xs font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-warm-accent focus:ring-offset-2 focus:ring-offset-warm-paper ${
                       isSelected
                         ? "border-warm-ink bg-warm-ink text-warm-bg"
-                        : "border-warm-border bg-warm-bg/65 text-warm-ink/60 hover:border-warm-accent/40 hover:text-warm-ink"
+                        : "border-warm-border bg-warm-bg/80 text-warm-ink/75 hover:border-warm-accent/50 hover:text-warm-ink"
                     }`}
                     aria-pressed={isSelected}
                   >
@@ -146,7 +200,7 @@ export function JournalComposer({ mode }: JournalComposerProps) {
                 );
               })}
             </div>
-            <p className="mt-3 text-sm leading-6 text-warm-ink/45">
+            <p className="mt-3 text-xs leading-6 text-warm-ink/60">
               Cermin hanya menyimpan penanda rasa ini. Tidak ada pantulan AI
               untuk mode Simpan Jejak.
             </p>
@@ -155,20 +209,22 @@ export function JournalComposer({ mode }: JournalComposerProps) {
 
         <div className="border-t border-warm-border pt-6">
           {createJournalMutation.error ? (
-            <p className="mb-5 text-sm leading-6 text-red-700">
+            <p className="mb-5 text-sm leading-6 text-[#a63d33]">
               {createJournalMutation.error.message}
             </p>
           ) : null}
 
           <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.28em] text-warm-ink/25">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-warm-ink/55">
                 {trimmedContent.length.toLocaleString("id-ID")} /{" "}
                 {MIN_CONTENT_LENGTH} karakter
               </p>
-              <p className="mt-2 font-serif text-sm italic leading-6 text-warm-ink/45">
+              <p className="mt-2 font-serif text-sm italic leading-6 text-warm-ink/65">
                 {remainingCharacters > 0
-                  ? "Lanjutkan sedikit lagi untuk menyimpan..."
+                  ? isFreeWrite
+                    ? "Lanjutkan sedikit lagi untuk menyimpan..."
+                    : copy.helperWaiting
                   : isFreeWrite && !selectedEmotion
                     ? copy.helperWaiting
                     : copy.helperReady}
@@ -178,7 +234,7 @@ export function JournalComposer({ mode }: JournalComposerProps) {
             <button
               type="submit"
               disabled={!canSubmit}
-              className="group inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-full bg-warm-ink px-8 py-4 text-xs font-bold uppercase tracking-[0.22em] text-warm-bg shadow-[0_16px_38px_rgba(58,58,46,0.18)] transition-all hover:-translate-y-0.5 hover:bg-warm-accent disabled:translate-y-0 disabled:bg-warm-bg disabled:text-warm-ink/25 disabled:shadow-[0_12px_30px_rgba(58,58,46,0.08)] md:w-auto"
+              className="group inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-full bg-warm-ink px-8 py-4 text-xs font-bold uppercase tracking-[0.22em] text-warm-bg shadow-[0_16px_38px_rgba(58,58,46,0.18)] transition-all hover:-translate-y-0.5 hover:bg-warm-accent focus:outline-none focus:ring-2 focus:ring-warm-accent focus:ring-offset-2 focus:ring-offset-warm-paper disabled:translate-y-0 disabled:border disabled:border-warm-border disabled:bg-warm-bg/90 disabled:text-warm-ink/45 disabled:shadow-none md:w-auto"
             >
               <span
                 className={`text-xl ${
@@ -199,10 +255,6 @@ export function JournalComposer({ mode }: JournalComposerProps) {
               ) : null}
             </button>
           </div>
-
-          <p className="mt-5 font-serif text-sm italic text-warm-ink/45">
-            ✧ {isFreeWrite ? "Jejakmu tersimpan di Cermin" : "Cermin mengingat perjalananmu"}
-          </p>
         </div>
 
         {createJournalMutation.isPending ? (
